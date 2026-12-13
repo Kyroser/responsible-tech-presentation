@@ -1,0 +1,231 @@
+export interface SlidePhoto {
+  src: string;
+  alt: string;
+  creator: string;
+  license: string;
+  licenseUrl: string;
+  sourceUrl: string;
+  position?: string;
+  tone?: "warm" | "cool" | "neutral";
+}
+
+const image = (name: string) => new URL(`${import.meta.env.BASE_URL}images/${name}.webp`, document.baseURI).href;
+
+export const PHOTOS = {
+  city: {
+    src: image("city"),
+    alt: "An elevated view across a dense city skyline.",
+    creator: "Rawpixel",
+    license: "CC0 1.0",
+    licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+    sourceUrl: "https://www.rawpixel.com/image/3283614/free-photo-image-sydney-city-aerial-view",
+    position: "center 42%",
+  },
+  circuit: {
+    src: image("circuit"),
+    alt: "A close-up of a printed circuit board and its components.",
+    creator: "Rawpixel",
+    license: "CC0 1.0",
+    licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+    sourceUrl: "https://www.rawpixel.com/image/5920287/photo-image-background-public-domain-technology",
+    position: "center 50%",
+  },
+  server: {
+    src: image("server"),
+    alt: "Rows of server hardware in a dimly lit data centre.",
+    creator: "Rawpixel",
+    license: "CC0 1.0",
+    licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+    sourceUrl: "https://www.rawpixel.com/image/5912401/image-public-domain-black-technology",
+    position: "center 48%",
+  },
+  cctv: {
+    src: image("cctv"),
+    alt: "A surveillance camera mounted above a city street.",
+    creator: "Rawpixel",
+    license: "CC0 1.0",
+    licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+    sourceUrl: "https://www.rawpixel.com/image/430428/free-photo-image-cctv-security-camera",
+    position: "center 40%",
+  },
+  crowd: {
+    src: image("crowd"),
+    alt: "A crowd of people walking through a shared urban space.",
+    creator: "Rawpixel",
+    license: "CC0 1.0",
+    licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+    sourceUrl: "https://www.rawpixel.com/image/5922826/photo-image-public-domain-people-free",
+    position: "center 52%",
+  },
+  court: {
+    src: image("court"),
+    alt: "The interior of a courtroom with wooden benches and an empty judge's seat.",
+    creator: "Rawpixel",
+    license: "CC0 1.0",
+    licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+    sourceUrl: "https://www.rawpixel.com/image/8041070/photo-image-wood-technology-laptop",
+    position: "center 50%",
+  },
+  portrait: {
+    src: image("portrait"),
+    alt: "A studio portrait of a woman with a child, framed as a study of a human face.",
+    creator: "Rawpixel",
+    license: "CC0 1.0",
+    licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+    sourceUrl: "https://www.rawpixel.com/image/14274439/portrait-woman-and-her-son",
+    position: "center 32%",
+  },
+  wind: {
+    src: image("wind"),
+    alt: "Wind turbines standing across an open coastal landscape.",
+    creator: "Rawpixel",
+    license: "CC0 1.0",
+    licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+    sourceUrl: "https://www.rawpixel.com/image/6029752/photo-image-public-domain-free-travel",
+    position: "center 54%",
+  },
+  containers: {
+    src: image("containers"),
+    alt: "Stacks of shipping containers arranged in a port.",
+    creator: "Rawpixel",
+    license: "CC0 1.0",
+    licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+    sourceUrl: "https://www.rawpixel.com/image/3305642/free-photo-image-shipping-cargo-transportation-containers",
+    position: "center 50%",
+  },
+  phone: {
+    src: image("phone"),
+    alt: "A person holding and looking at a smartphone.",
+    creator: "Rawpixel",
+    license: "CC0 1.0",
+    licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+    sourceUrl: "https://www.rawpixel.com/image/5913967/image-public-domain-person-free",
+    position: "center 40%",
+  },
+  earth: {
+    src: image("earth"),
+    alt: "The Earth seen as a luminous globe against darkness.",
+    creator: "Rawpixel",
+    license: "CC0 1.0",
+    licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+    sourceUrl: "https://www.rawpixel.com/image/6029592/photo-image-planet-public-domain-nature",
+    position: "center 44%",
+  },
+  code: {
+    src: image("code"),
+    alt: "Lines of computer code displayed on a dark screen.",
+    creator: "Rawpixel",
+    license: "CC0 1.0",
+    licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+    sourceUrl: "https://www.rawpixel.com/image/5916657/image-public-domain-computer-free",
+    position: "center 48%",
+  },
+  library: {
+    src: image("library"),
+    alt: "Tall shelves filled with books in a quiet library.",
+    creator: "Rawpixel",
+    license: "CC0 1.0",
+    licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+    sourceUrl: "https://www.rawpixel.com/image/5924956/photo-image-book-public-domain-room",
+    position: "center 50%",
+  },
+  road: {
+    src: image("road"),
+    alt: "An aerial view of a complex urban highway interchange.",
+    creator: "Rawpixel",
+    license: "CC0 1.0",
+    licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+    sourceUrl: "https://www.rawpixel.com/image/3343089/free-photo-image-view-shanghai-city-highway",
+    position: "center 50%",
+  },
+  doctor: {
+    src: image("doctor"),
+    alt: "A physician examining a young patient in a clinical setting.",
+    creator: "Rawpixel",
+    license: "CC0 1.0",
+    licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+    sourceUrl: "https://www.rawpixel.com/image/8763758/photo-image-doctor-children-posters",
+    position: "center 38%",
+  },
+  glass: {
+    src: image("glass"),
+    alt: "A modern glass building reflecting the sky.",
+    creator: "Rawpixel",
+    license: "CC0 1.0",
+    licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+    sourceUrl: "https://www.rawpixel.com/image/6040114/photo-image-public-domain-glass-free",
+    position: "center 40%",
+  },
+  newspaper: {
+    src: image("newspaper"),
+    alt: "A folded newspaper resting on a wooden table.",
+    creator: "Rawpixel",
+    license: "CC0 1.0",
+    licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+    sourceUrl: "https://www.rawpixel.com/image/5920382/photo-image-paper-public-domain-wooden",
+    position: "center 50%",
+  },
+  team: {
+    src: image("team"),
+    alt: "A team working together around a table with laptops.",
+    creator: "Rawpixel",
+    license: "CC0 1.0",
+    licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+    sourceUrl: "https://www.rawpixel.com/image/8812100/photo-image-laptop-people-business",
+    position: "center 45%",
+  },
+  cockpit: {
+    src: image("cockpit"),
+    alt: "The instrument panel and controls inside an aircraft cockpit.",
+    creator: "Rawpixel",
+    license: "CC0 1.0",
+    licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+    sourceUrl: "https://www.rawpixel.com/image/3578645/free-photo-image-aeroplane-aircraft-airplane",
+    position: "center 50%",
+  },
+  access: {
+    src: image("access"),
+    alt: "A gently sloping accessible ramp leading through a coastal landscape.",
+    creator: "Akos Kokai",
+    license: "CC BY 2.0",
+    licenseUrl: "https://creativecommons.org/licenses/by/2.0/",
+    sourceUrl: "https://commons.wikimedia.org/wiki/File:Accessible_beach_ramp_NZ.jpg",
+    position: "center 58%",
+  },
+} satisfies Record<string, SlidePhoto>;
+
+export const SLIDE_PHOTOS: Partial<Record<number, SlidePhoto>> = {
+  1: PHOTOS.city,
+  2: PHOTOS.circuit,
+  3: PHOTOS.road,
+  5: PHOTOS.crowd,
+  6: PHOTOS.library,
+  7: PHOTOS.team,
+  9: PHOTOS.doctor,
+  14: PHOTOS.glass,
+  15: PHOTOS.server,
+  17: PHOTOS.phone,
+  19: PHOTOS.cctv,
+  21: PHOTOS.newspaper,
+  25: PHOTOS.portrait,
+  29: PHOTOS.court,
+  30: PHOTOS.access,
+  33: PHOTOS.phone,
+  36: PHOTOS.server,
+  37: PHOTOS.cockpit,
+  39: PHOTOS.court,
+  40: PHOTOS.wind,
+  41: PHOTOS.containers,
+  43: PHOTOS.code,
+  44: PHOTOS.portrait,
+  49: PHOTOS.earth,
+};
+
+export const STAGE_PHOTOS: Partial<Record<number, SlidePhoto>> = {
+  1: PHOTOS.city,
+  49: PHOTOS.earth,
+};
+
+export function photoForSlide(slideNumber: number): SlidePhoto | undefined {
+  return SLIDE_PHOTOS[slideNumber];
+}

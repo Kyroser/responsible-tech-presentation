@@ -1,0 +1,24 @@
+:root {
+  --ink: #070707;
+  --ink-2: #0b0b0c;
+  --ink-3: #101011;
+  --char: #171718;
+  --char-2: #1e1e20;
+  --bone: #f0e7d7;
+  --bone-dim: #c9c0b1;
+  --bone-faint: #8d877b;
+  --muted: #8f887b;
+  --line: rgba(240, 231, 215, 0.14);
+  --line-strong: rgba(240, 231, 215, 0.28);
+  --accent: #ff5c35;
+  --accent-soft: rgba(255, 92, 53, 0.16);
+  --font-display: "Fraunces Variable", "Iowan Old Style", Georgia, serif;
+  --font-sans: "Archivo Variable", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --topbar-h: 72px;
+  --dock-h: 76px;
+  --pad: clamp(22px, 4vw, 76px);
+  --shadow: 0 30px 90px rgba(0, 0, 0, 0.45);
+}

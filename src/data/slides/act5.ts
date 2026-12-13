@@ -1,0 +1,216 @@
+import type { Slide } from "../../types";
+
+export const act5: Slide[] = [
+  {
+    n: 30,
+    act: "V",
+    section: "Human-Centered and Inclusive Software",
+    eyebrow: "A condition of participation",
+    title: "Accessibility is an ethical responsibility",
+    thesis:
+      "Accessibility is not a niche feature for a minority audience. It is a condition of equal participation — and a test of whether a product was designed for real human diversity.",
+    body: [
+      "The UN Convention on the Rights of Persons with Disabilities recognises accessibility as essential to independent living and participation. The Web Content Accessibility Guidelines organise digital accessibility around four principles: content must be perceivable, operable, understandable and robust. These are not aesthetic preferences; they are design requirements.",
+      "The scale of the gap is significant. WebAIM's February 2026 analysis of one million home pages found that 95.9% had detectable WCAG 2 failures, with low-contrast text and missing alternative text among the most common issues. Automated checks catch only part of the problem; disabled users must be involved in testing.",
+      "Legal duties vary by jurisdiction, but the ethical duty does not. In Robles v. Domino's Pizza, a U.S. federal appeals court allowed an accessibility claim concerning the company's website and app to proceed, signalling that digital services cannot be treated as outside accessibility law.",
+    ],
+    metrics: [
+      { value: "95.9%", label: "Home pages with detected failures", detail: "WebAIM Million, 2026" },
+      { value: "POUR", label: "WCAG principles", detail: "Perceivable, operable, understandable, robust" },
+      { value: "1.3bn", label: "People with disabilities", detail: "WHO estimate; a global constituency" },
+    ],
+    sources: ["wcag22", "uncrpd2006", "webaim2026", "robles2019", "who2022"],
+    layout: "data",
+    visual: {
+      kind: "access",
+      code: "FIG. 27",
+      label: "ACCESSIBILITY",
+      meta: "PERCEIVE / OPERATE / UNDERSTAND",
+      value: "◫",
+      caption: "The interface is the doorway; not everyone is given a key.",
+    },
+  },
+  {
+    n: 31,
+    act: "V",
+    section: "Human-Centered and Inclusive Software",
+    eyebrow: "Designing with, not for",
+    title: "Inclusive design and diverse users",
+    thesis:
+      "Inclusive design treats human difference as a design input, not an edge case. It asks who is missing from the research, the dataset, the test plan and the team.",
+    body: [
+      "Accessibility focuses on removing barriers for people with disabilities; inclusive design broadens the lens to age, gender, culture, language, literacy, income, connectivity, device and context of use. Universal design aims for environments usable by as many people as possible without adaptation.",
+      "Microsoft's inclusive design guidance describes “lead users” — people whose needs are most acute — as a source of insight that can improve the experience for everyone. The principle is powerful, but it can become extractive if disabled people are consulted only as inspiration and not as participants with authority.",
+      "Design justice goes further, asking who designs, who benefits and who bears the cost. It treats affected communities as co-designers and attends to the distribution of power in the design process itself.",
+    ],
+    points: [
+      { term: "Representation", text: "Who appears in research, data and product imagery?" },
+      { term: "Participation", text: "Who has decision-making power, not just a feedback session?" },
+      { term: "Context", text: "Low bandwidth, shared devices, multiple languages, assistive tech." },
+      { term: "Intersectionality", text: "Disability, race, gender, age and class interact." },
+    ],
+    note: {
+      label: "Design principle",
+      title: "The margin is the main",
+      text: "Designing for people at the edges often reveals assumptions that harm everyone: unclear language, fragile flows, poor contrast and dependence on a single input method.",
+    },
+    sources: ["microsoft2016", "costanza2020", "wcag22"],
+    layout: "split",
+    visual: {
+      kind: "inclusive",
+      code: "FIG. 28",
+      label: "INCLUSION",
+      meta: "WHO / WITH / FOR",
+      value: "◍",
+      caption: "Overlapping worlds, not a single average user.",
+    },
+  },
+  {
+    n: 32,
+    act: "V",
+    section: "Human-Centered and Inclusive Software",
+    eyebrow: "The architecture of trickery",
+    title: "Dark patterns and manipulative UX",
+    thesis:
+      "A dark pattern is a design choice that leads people toward an outcome they would not have chosen with full information and symmetric friction.",
+    body: [
+      "Dark patterns are not merely bad UX. They exploit cognitive biases, time pressure and information asymmetry to produce consent, purchase or retention. Common families include roach motels (easy to enter, hard to leave), confirmshaming, hidden costs, forced continuity, pre-selected options and privacy-invasive defaults.",
+      "The FTC's 2022 staff report documented design practices that trick or manipulate consumers, including subscription traps and interfaces that obscure how to cancel. The EU Digital Services Act prohibits dark patterns on online platforms, and data-protection authorities increasingly treat manipulative consent interfaces as invalid.",
+      "A useful test is symmetry: if the user were fully informed, would they choose this? Is accepting as easy as declining? Is the important information as prominent as the promotional claim? If not, the interface is doing persuasive work that the content does not justify.",
+    ],
+    panels: [
+      {
+        label: "Roach motel",
+        title: "Easy in, hard out",
+        text: "Subscription sign-up takes one click; cancellation requires a phone call, a chat queue or a hidden form.",
+      },
+      {
+        label: "Confirmshaming",
+        title: "Guilt as friction",
+        text: "Decline options are framed to make the user feel irresponsible, foolish or disloyal.",
+      },
+      {
+        label: "Privacy Zuckering",
+        title: "Defaults as deception",
+        text: "The most invasive setting is preselected, and the safer option is buried several screens deep.",
+      },
+    ],
+    sources: ["ftc2022", "gray2018", "gdpr2016"],
+    layout: "compare",
+    visual: {
+      kind: "darkpattern",
+      code: "FIG. 29",
+      label: "DARK PATTERNS",
+      meta: "FRICTION / DECEPTION",
+      value: "⌁",
+      caption: "A maze designed to make the exit hard to find.",
+    },
+  },
+  {
+    n: 33,
+    act: "V",
+    section: "Human-Centered and Inclusive Software",
+    eyebrow: "The economics of attention",
+    title: "Addiction, attention and persuasive design",
+    thesis:
+      "Persuasion becomes ethically suspect when it optimises for time spent rather than user welfare, and when the user's own goals are treated as obstacles to engagement.",
+    body: [
+      "Persuasive design can be genuinely helpful: reminders support medication adherence, defaults encourage privacy, and friction can prevent impulsive harm. The same techniques can also be used to maximise engagement. Variable rewards, infinite scroll, streaks, social validation and personalised notifications exploit predictable features of human attention.",
+      "The evidence on harm is more nuanced than public debate often suggests. Orben and Przybylski found that the association between adolescent digital technology use and well-being was small and inconsistent across datasets. That does not make design irrelevant; it means claims should be proportionate and specific.",
+      "The ethical question is one of goal alignment. Is the product helping the user pursue a goal they endorse, or is it optimising a metric that happens to predict revenue? Transparency, user-set limits, quiet defaults and the absence of manipulative urgency are practical responses.",
+    ],
+    points: [
+      { term: "Variable reward", text: "Unpredictable feedback keeps checking behaviour alive." },
+      { term: "Infinite feed", text: "Removes natural stopping cues and invites continuation." },
+      { term: "Social pressure", text: "Streaks and read receipts turn relationships into obligations." },
+      { term: "Goal conflict", text: "The product's success metric may be the user's lost time." },
+    ],
+    note: {
+      label: "Evidence caution",
+      title: "Small average effects, real design choices",
+      text: "Population-level correlations are often small. That does not settle the ethical question for a specific product, population or design pattern.",
+    },
+    sources: ["orben2019", "fogg2003", "eyal2014", "ftc2022"],
+    layout: "editorial",
+    visual: {
+      kind: "attention",
+      code: "FIG. 30",
+      label: "ATTENTION",
+      meta: "REWARD / LOOP / RETURN",
+      value: "∞",
+      caption: "The machine that learns what keeps you here.",
+    },
+  },
+  {
+    n: 34,
+    act: "V",
+    section: "Human-Centered and Inclusive Software",
+    eyebrow: "Wellbeing as a design constraint",
+    title: "Mental health and digital wellbeing",
+    thesis:
+      "Digital wellbeing is not only a matter of individual self-control. It is shaped by product defaults, business models, moderation systems and the safety of online spaces.",
+    body: [
+      "Digital products can support connection, creativity and access to care. They can also amplify harassment, social comparison, body-image pressure, sleep disruption and compulsive use. The effects are heterogeneous: they depend on the person, the platform, the content and the context.",
+      "In 2021, the Wall Street Journal's “Facebook Files” reported internal company research raising concerns about some effects of Instagram on teenage girls' body image and mental health. Whatever the methodological debates, the episode illustrates a governance problem: internal evidence of possible harm should trigger independent scrutiny and design change, not only communications planning.",
+      "Responsible design includes age-appropriate defaults, strong harassment controls, transparent recommendations, crisis resources, humane notification practices and independent evaluation. It also requires humility: wellbeing claims should be tested, not assumed from good intentions.",
+    ],
+    panels: [
+      {
+        label: "Design",
+        title: "Defaults and cues",
+        text: "Bedtime modes, quiet notifications, chronological options and friction before compulsive loops.",
+      },
+      {
+        label: "Safety",
+        title: "Harassment and harm",
+        text: "Reporting that works, moderation that is resourced, and escalation for imminent risk.",
+      },
+      {
+        label: "Evidence",
+        title: "Measure what matters",
+        text: "Track wellbeing and safety outcomes, not only engagement, retention and time spent.",
+      },
+    ],
+    sources: ["orben2019", "wsj2021", "roberts2019"],
+    layout: "split",
+    visual: {
+      kind: "wellbeing",
+      code: "FIG. 31",
+      label: "WELLBEING",
+      meta: "SIGNAL / SLEEP / SAFETY",
+      value: "⌁",
+      caption: "A pulse, not a productivity metric.",
+    },
+  },
+  {
+    n: 35,
+    act: "V",
+    section: "Human-Centered and Inclusive Software",
+    eyebrow: "Support, do not steer",
+    title: "Designing for human autonomy",
+    thesis:
+      "Autonomy-supportive design makes goals, trade-offs and exits visible. It helps people act on reasons they can endorse, rather than on impulses engineered for someone else's metric.",
+    body: [
+      "An autonomy-supportive product does not abandon users to endless choice. It reduces complexity while preserving meaningful control. Good defaults can help; manipulative defaults do not. The difference is whether the user can understand the choice, change it easily and trust that the system is not exploiting them.",
+      "Four tests are useful. Capability: does the person have the information and skill to choose? Voluntariness: are there real alternatives? Reversibility: can the choice be undone? Non-domination: is anyone exercising arbitrary power over the outcome?",
+      "These tests apply to recommender systems, subscription flows, workplace monitoring, credit decisions and public services. Designing for autonomy is not a soft value; it is a set of concrete interface, governance and business-model decisions.",
+    ],
+    steps: [
+      { num: "01", title: "Make goals explicit", text: "Let users state what they want, not just react to prompts." },
+      { num: "02", title: "Symmetric friction", text: "Make exit, refusal and cancellation as easy as entry." },
+      { num: "03", title: "Legible defaults", text: "Explain the default and make safer options visible." },
+      { num: "04", title: "Human recourse", text: "Provide review and appeal for consequential decisions." },
+      { num: "05", title: "Measure welfare", text: "Do not let engagement become the only definition of success." },
+    ],
+    sources: ["calo2014", "beauchamp2019", "gdpr2016", "ftc2022"],
+    layout: "framework",
+    visual: {
+      kind: "autonomy",
+      code: "FIG. 32",
+      label: "AUTONOMY",
+      meta: "CAPABILITY / CHOICE / EXIT",
+      value: "↗",
+      caption: "An open door, not a velvet cage.",
+    },
+  },
+];
