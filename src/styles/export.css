@@ -1,0 +1,120 @@
+.export-bar {
+  position: fixed;
+  z-index: 24;
+  inset-block-end: 18px;
+  inset-inline-start: var(--pad);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: min(520px, calc(100vw - 2 * var(--pad)));
+  pointer-events: none;
+}
+
+.export-bar__actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--line);
+  background: #080808;
+  pointer-events: auto;
+}
+
+.export-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 32px;
+  padding: 0 10px;
+  border: 1px solid transparent;
+  color: var(--bone-faint);
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: color 0.2s var(--ease), border-color 0.2s var(--ease), background 0.2s var(--ease);
+}
+
+.export-button:hover:not(:disabled) {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--bone);
+}
+
+.export-button:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.export-button svg {
+  flex: 0 0 auto;
+}
+
+.export-bar__note {
+  max-width: 180px;
+  color: var(--bone-faint);
+  font-family: var(--font-mono);
+  font-size: 7px;
+  letter-spacing: 0.02em;
+  line-height: 1.45;
+  pointer-events: none;
+}
+
+.toast {
+  position: fixed;
+  z-index: 30;
+  inset-block-end: calc(var(--dock-h) + 20px);
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: min(520px, 90vw);
+  padding: 10px 14px;
+  border: 1px solid var(--line-strong);
+  background: #111112;
+  color: var(--bone);
+  font-family: "Vazirmatn", var(--font-sans);
+  font-size: 13px;
+  line-height: 1.6;
+  box-shadow: var(--shadow);
+  pointer-events: none;
+}
+
+.toast:empty {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .export-bar {
+    inset-block-end: calc(var(--dock-h) + 12px);
+    inset-inline-start: 12px;
+    max-width: calc(100vw - 24px);
+  }
+
+  .export-bar__note {
+    display: none;
+  }
+
+  .export-button {
+    min-height: 34px;
+    font-size: 7.5px;
+  }
+
+  .toast {
+    inset-block-end: calc(var(--dock-h) + 72px);
+  }
+
+  .stage {
+    padding-bottom: calc(var(--dock-h) + 92px);
+  }
+}
+
+/* The fixed export bar occupies the empty inline-start cell of the fixed dock. */
+.dock__meta {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+@media (max-width: 1280px) {
+  .export-bar__note {
+    display: none;
+  }
+}

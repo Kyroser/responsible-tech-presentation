@@ -20,5 +20,9 @@
   --topbar-h: 72px;
   --dock-h: 76px;
   --pad: clamp(22px, 4vw, 76px);
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
   --shadow: 0 30px 90px rgba(0, 0, 0, 0.45);
 }

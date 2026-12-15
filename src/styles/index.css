@@ -4,3 +4,6 @@
 @import "./slide.css";
 @import "./overlays.css";
 @import "./responsive.css";
+@import "./i18n.css";
+@import "./export.css";
+@import "./print.css";

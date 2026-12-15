@@ -197,8 +197,8 @@
   display: flex;
   flex-direction: column;
   gap: 3px;
-  padding-left: 10px;
-  border-left: 1px solid var(--line);
+  padding-inline-start: 10px;
+  border-inline-start: 1px solid var(--line);
 }
 
 .point__term {
@@ -220,7 +220,7 @@
   max-width: 58ch;
   margin-top: clamp(12px, 1.8vh, 20px);
   padding: 3px 0 3px 18px;
-  border-left: 2px solid var(--accent);
+  border-inline-start: 2px solid var(--accent);
 }
 
 .quote p {
@@ -390,15 +390,15 @@
 
 .visual__frame::before {
   top: 7px;
-  left: 7px;
+  inset-inline-start: 7px;
   border-top: 1px solid var(--accent);
-  border-left: 1px solid var(--accent);
+  border-inline-start: 1px solid var(--accent);
 }
 
 .visual__frame::after {
-  right: 7px;
+  inset-inline-end: 7px;
   bottom: 7px;
-  border-right: 1px solid var(--accent);
+  border-inline-end: 1px solid var(--accent);
   border-bottom: 1px solid var(--accent);
 }
 
@@ -615,7 +615,7 @@
   font-size: 10px;
   font-style: italic;
   line-height: 1.3;
-  text-align: right;
+  text-align: end;
 }
 
 .visual__credit {
@@ -687,8 +687,8 @@
 
 .panel {
   min-width: 0;
-  padding-left: 13px;
-  border-left: 1px solid var(--line);
+  padding-inline-start: 13px;
+  border-inline-start: 1px solid var(--line);
 }
 
 .panel__label {
@@ -727,8 +727,8 @@
 
 .step {
   min-width: 0;
-  padding-left: 12px;
-  border-left: 1px solid var(--line);
+  padding-inline-start: 12px;
+  border-inline-start: 1px solid var(--line);
 }
 
 .step__num {
@@ -765,8 +765,8 @@
   flex-direction: column;
   gap: 2px;
   min-width: 0;
-  padding-left: 14px;
-  border-left: 1px solid var(--line);
+  padding-inline-start: 14px;
+  border-inline-start: 1px solid var(--line);
 }
 
 .metric__value {
@@ -800,8 +800,8 @@
 
 .metric-note {
   min-width: 0;
-  padding-left: 13px;
-  border-left: 1px solid var(--accent);
+  padding-inline-start: 13px;
+  border-inline-start: 1px solid var(--accent);
 }
 
 .metric-note h2 {
@@ -871,8 +871,8 @@
   display: flex;
   flex-direction: column;
   gap: 3px;
-  padding-left: 12px;
-  border-left: 1px solid var(--line);
+  padding-inline-start: 12px;
+  border-inline-start: 1px solid var(--line);
 }
 
 .opening-index__item span {
@@ -1031,7 +1031,7 @@
   column-gap: clamp(16px, 2vw, 28px);
   overflow-x: hidden;
   overflow-y: auto;
-  padding-right: 12px;
+  padding-inline-end: 12px;
   scrollbar-width: thin;
   scrollbar-color: var(--line-strong) transparent;
   mask-image: linear-gradient(180deg, transparent 0, black 16px, black calc(100% - 16px), transparent 100%);

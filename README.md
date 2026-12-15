@@ -1,132 +1,192 @@
-# Ethics in Software Design & Responsible Technology
+# اخلاق در طراحی نرم‌افزار و فناوری مسئولانه
 
-A 50-slide, seven-act academic presentation for a 60-minute university lecture, built as a cinematic interactive website rather than a conventional slide deck.
+ارائهٔ دانشگاهی ۵۰ اسلایدی در هفت پرده، برای یک سخنرانی ۶۰ دقیقه‌ای. این پروژه یک وب‌سایت تعاملی و سینمایی است، نه پاورپوینت تبدیل‌شده به وب. نسخهٔ فارسی، نسخهٔ فشرده و کم‌مصرف ارائه است و نسخهٔ انگلیسی محتوای کامل و قبلی را بدون تغییر نگه می‌دارد.
 
-The presentation combines editorial typography, locally hosted photography and diagrams, GSAP transitions, keyboard-first navigation, a slide index, a full reference archive and a print-friendly static build. It requires no backend, no paid API and no analytics.
+- نسخهٔ منتشرشده: <https://kyroser.github.io/responsible-tech-presentation/>
+- مخزن: <https://github.com/kyroser/responsible-tech-presentation>
+- نسخهٔ انگلیسی راهنما: [`README.en.md`](README.en.md)
+- گزارش کیفیت: [`QA.md`](QA.md)
+- گزارش Lighthouse: [`reports/`](reports/)
 
-## Quick start
+## شروع سریع
 
-Requirements: Node.js 22 or newer and npm.
+نیازمندی: Node.js 22 یا جدیدتر و npm.
 
 ```bash
 npm install
 npm run dev
 ```
 
-Open the local URL printed by Vite. The default deck starts at slide 1.
-
-To create and inspect a production build:
+ساخت و بازبینی نسخهٔ تولیدی:
 
 ```bash
 npm run build
 npm run preview
 ```
 
-## Scripts
-
-| Command | Purpose |
+| فرمان | کار |
 | --- | --- |
-| `npm run dev` | Start the Vite development server with hot module replacement. |
-| `npm run build` | Type-check with TypeScript and build the static site into `dist/`. |
-| `npm run preview` | Serve the production build locally. |
-| `npm run lint` | Run Oxlint over the source. |
+| `npm run dev` | اجرای محیط توسعهٔ Vite |
+| `npm run build` | بررسی TypeScript و ساخت خروجی ایستا در `dist/` |
+| `npm run preview` | سرو نسخهٔ تولیدی |
+| `npm run lint` | اجرای Oxlint |
 
-## Presentation controls
+## کنترل ارائه
 
-| Input | Action |
+| ورودی | کنش |
 | --- | --- |
-| `→`, `Space`, `PageDown` | Next slide |
-| `←`, `PageUp` | Previous slide |
-| `Home` / `End` | First / last slide |
-| `O` | Open the slide index |
-| `F` | Toggle fullscreen |
-| `?` | Open keyboard help |
-| `Esc` | Close an overlay or exit fullscreen |
-| Swipe left / right | Move between slides on touch devices |
+| `→` / `Space` / `PageDown` | اسلاید بعدی. در حالت فارسی، جهت‌ها آینه می‌شوند و `←` بعدی است |
+| `←` / `PageUp` | اسلاید قبلی |
+| `Home` / `End` | نخستین / آخرین اسلاید |
+| `O` | فهرست ۵۰ اسلاید |
+| `F` | تمام‌صفحه |
+| `?` | راهنمای صفحه‌کلید و دسترس‌پذیری |
+| `Esc` | بستن پنجره یا خروج از تمام‌صفحه |
+| کشیدن انگشت | جابه‌جایی میان اسلایدها روی موبایل |
 
-Mouse and trackpad users can use the dock controls, the slide index, the next/previous buttons and a vertical wheel gesture. The reference chips at the bottom of each slide open an APA-style source detail panel; the archive button opens the complete bibliography with search and act filters.
+زبان از راه `?lang=fa` و `?lang=en` و همچنین `localStorage` نگه داشته می‌شود. کلید **FA / EN** همیشه در سربرگ دیده می‌شود و زبان فعال برجسته است. پیش‌فرض فارسی است.
 
-## Structure
+## معماری دوزبانه
 
 ```text
 src/
+  content/
+    en.js                 نسخهٔ انگلیسی؛ محتوای اسلایدها بدون تغییر
+    fa.js                 لایهٔ فارسی، پرده‌ها و متن رابط
+    fa-slides-01-10.js    ترجمهٔ اسلایدهای ۱ تا ۱۰
+    fa-slides-11-20.js    ترجمهٔ اسلایدهای ۱۱ تا ۲۰
+    fa-slides-21-30.js    ترجمهٔ اسلایدهای ۲۱ تا ۳۰
+    fa-slides-31-40.js    ترجمهٔ اسلایدهای ۳۱ تا ۴۰
+    fa-slides-41-50.js    ترجمهٔ اسلایدهای ۴۱ تا ۵۰
+    glossary.js           واژه‌نامهٔ ثابت اصطلاحات
+    format.js             ارقام فارسی، جداکنندهٔ اعشار و درصد
+    languageContext.ts    Context و hook زبان
+    LanguageContext.tsx   Provider زبان و همگام‌سازی URL / localStorage
   components/
-    Presentation.tsx      Presentation state, navigation, GSAP transition orchestration
-    SlideView.tsx         Per-slide layout and source chips
-    Visuals.tsx           Original SVG visual language (50 distinct figures)
-    Chrome.tsx            Top bar, dock, progress and act curtain
-    Overlays.tsx          Slide index, reference archive, source modal and help
+    Presentation.tsx      وضعیت ارائه، ناوبری، حالت سبک و انتقال‌ها
+    SlideView.tsx         چیدمان اسلاید، نسخهٔ فشردهٔ فارسی و «توضیح بیشتر»
+    Visuals.tsx           ۵۰ ویژوال اصلی SVG برای نسخهٔ انگلیسی
+    Chrome.tsx            سربرگ، داک، پیشرفت و پرده
+    Overlays.tsx          فهرست، آرشیو، منبع و راهنما
+    OverlayHost.tsx       بارگذاری تنبل لایه‌های واسط
+    ExportBar.tsx         خروجی PDF و پاورپوینت
+  export/
+    presentationData.js   قرارداد window.__PRESENTATION__
+    print.js              شاخهٔ چاپ و PDF بدون کتابخانه
+    pptx.js               خروجی پاورپوینت با بارگیری تنبل از CDN
   data/
-    acts.ts               Seven-act structure and colour system
-    photos.ts             Curated local photographs, alt text and credits
-    references.ts         86-source APA 7 library with act tags and core selections
-    slides/               All 50 slides, grouped by act
-  hooks/                  Fullscreen and reduced-motion hooks
-  styles/                 Tokens, layout, chrome, overlays and responsive behaviour
-public/
-  images/                 Optimised local WebP photography
-  IMAGE_CREDITS.md        Image provenance and licensing
+    references.ts         ۸۶ منبع مشترک، بدون تغییر در هر دو زبان
+    photos.ts             عکس‌های محلی، متن جایگزین و مجوز
+  styles/
+    i18n.css              RTL، فونت فارسی، حالت سبک و چیدمان فشرده
+    export.css            نوار خروجی و توست
+    print.css             صفحهٔ A4 افقی و چاپ
 ```
 
-Each act has its own accent colour and atmosphere while sharing the same grid, type scale, borders and motion grammar. The layout system includes opening, editorial, split, data, compare, case, framework, closing and references compositions.
+### محدودیت مهم دربارهٔ سورس فعلی
 
-## Content and sources
+در سورس این مخزن، نسخهٔ React **۱۹** و تنها **GSAP** به کار رفته است؛ `framer-motion` در وابستگی‌ها یا کد وجود نداشت. بنابراین حذف کتابخانهٔ تکراری معنایی نداشت. به‌جای آن:
 
-The 50 slides are written as self-contained educational content: a title, a central argument, explanatory prose, supporting evidence, examples, and a visual concept. They do not rely on speaker notes.
+- GSAP از باندل اولیه خارج و فقط در «حالت سینمایی» به‌صورت `import()` پویا بارگیری می‌شود.
+- در «حالت سبک» پیش‌فرض، ورود اسلاید با CSS/WAAPI انجام می‌شود و هیچ درخواستی برای GSAP ثبت نمی‌شود.
+- انیمیشن‌های پیوستهٔ محیطی خاموش‌اند و فقط با خاموش‌کردن حالت سبک فعال می‌شوند.
 
-The bibliography prioritises primary standards and official documents, including:
+متن انگلیسی اسلایدها، ترتیب ۵۰ اسلاید و شماره‌گذاری منابع تغییر نکرده است.
 
-- ACM Code of Ethics and Professional Conduct
-- IEEE Code of Ethics
-- UNESCO Recommendation on the Ethics of AI
-- OECD AI Principles
-- NIST AI Risk Management Framework and NIST SSDF
-- GDPR, EDPB guidance and official enforcement decisions
-- W3C WCAG 2.2 and the UN CRPD
-- Peer-reviewed research and documented investigations
+## سیاست کاهش محتوای فارسی
 
-The complete archive contains 86 references. Forty-one core references are printed on slide 50, and every factual slide exposes its own source chips. Slide-level content distinguishes documented findings from interpretation and clearly labels analytical summaries. Sources are formatted in APA 7.
+در حالت فارسی هر اسلاید فقط سه عنصر اصلی دارد:
 
-## Art direction and photography
+1. عنوان
+2. تز
+3. حداکثر سه نکتهٔ کلیدی
 
-The visual identity is original: deep charcoal and warm bone, Fraunces display type, Archivo for reading, IBM Plex Mono for metadata, fine rules, engraved SVG diagrams and a restrained cinematic grain. Photography is hosted locally as WebP and treated with a monochrome, duotone-compatible grade so it supports the diagrams without competing with the text.
+سقف سخت **۹۰ واژه** برای مجموع این سه عنصر رعایت شده است؛ بیشترین مقدار اندازه‌گیری‌شده ۷۹ واژه است. پاراگراف‌های کامل بدنه حذف نشده‌اند و در دکمهٔ **«توضیح بیشتر»** به‌صورت یک پنجرهٔ دسترس‌پذیر (`dialog` بومی) نمایش داده می‌شوند. این پنجره به‌طور پیش‌فرض بسته است و فقط هنگام بازشدن محتوای کامل را می‌سازد.
 
-All photographs are used as illustrative atmosphere, not as documentary evidence of the events discussed. Provenance, creator, licence and source links are recorded in [`public/IMAGE_CREDITS.md`](public/IMAGE_CREDITS.md) and repeated discreetly in each photographic visual.
+- متریک‌ها و پرونده‌ها در همان سه نکته خلاصه شده‌اند.
+- اسلاید ۵۰ و آرشیو ۸۶ منبعی در هر دو زبان در دسترس‌اند؛ مدخل‌های APA به انگلیسی می‌مانند تا ارجاع‌دهی و جست‌وجو تغییر نکند.
+- اصطلاحات با [`src/content/glossary.js`](src/content/glossary.js) یکدست شده‌اند.
 
-## Accessibility and responsible design
+## راست‌به‌چپ، فونت و دسترس‌پذیری
 
-- Semantic article, heading, navigation, dialog and button structure.
-- Skip link, visible focus states, keyboard-operable navigation and focus trapping in overlays.
-- `prefers-reduced-motion` support for GSAP and CSS motion, including the intro and act curtain.
-- Meaningful alt text for photographs and figure labels for diagrams.
-- No analytics, tracking pixels, third-party requests or dark patterns.
-- Responsive layouts for projectors, laptops, tablets and phones; the 16:9 projector layout is the primary target.
-- All slides remain reachable by keyboard and touch.
+- با انتخاب فارسی، `document.documentElement.lang = "fa"` و `dir = "rtl"` می‌شود.
+- بیشتر فاصله‌ها، حاشیه‌ها و مرزها با ویژگی‌های منطقی CSS نوشته شده‌اند.
+- فلش‌های ناوبری، جهت ورود اسلاید و کلیدهای جهت در RTL آینه می‌شوند.
+- ارقام متن فارسی به ۰–۹، اعشار با `٫` و درصد با `٪` نمایش داده می‌شوند. آرشیو APA و شناسه‌های فنی از این تبدیل مستثنا هستند.
+- فونت **وزیرمتن** با وزن‌های ۴۰۰، ۵۰۰ و ۸۰۰ به‌صورت self-hosted از `@fontsource/vazirmatn` بارگیری می‌شود؛ `font-display: swap` فعال است و ارتفاع خط متن فارسی ۱٫۹ است.
+- در پردهٔ پروژکتور، متن نکات فارسی حداقل ۲۴ پیکسل است.
+- عنوان هر اسلاید با `aria-live` اعلام می‌شود؛ SVGهای تزئینی `aria-hidden` هستند؛ عکس‌ها متن جایگزین دارند؛ پنجرهٔ «توضیح بیشتر» دام تمرکز بومی دارد.
+- `prefers-reduced-motion` همهٔ حرکت‌ها را متوقف می‌کند. ابزار تحلیلی، ردیاب یا درخواست بیرونی وجود ندارد.
 
-## GitHub Pages deployment
+## کارایی
 
-The project is preconfigured for GitHub Pages.
+- فقط اسلاید جاری mount می‌شود؛ اسلایدهای دیگر unmount می‌شوند.
+- فهرست، آرشیو، راهنما، منطق خروجی و کتاب‌خانهٔ SVG انگلیسی با `import()` پویا به قطعه‌های جداگانه شکسته شده‌اند.
+- GSAP و کتاب‌خانهٔ SVG انگلیسی در حالت سبک/فارسی بارگیری نمی‌شوند؛ ورود اسلاید با WAAPI/CSS و فقط `transform`/`opacity` است.
+- هفت انیمیشن پیوستهٔ محیطی (چرخش‌های مدار، شناوری، نبض، اسکن، نور محیطی و حرکت قهرمان) با کلید «حالت سبک» کنترل می‌شوند و پیش‌فرض خاموش‌اند.
+- `backdrop-filter` حذف شده و پس‌زمینه‌های مات جای آن را گرفته‌اند؛ `filter: blur` فقط در حالت سینمایی اختیاری فعال می‌شود.
+- عکس‌های فارسی از نسخهٔ از پیش رندرشدهٔ تیره/خاکستری استفاده می‌کنند و فیلتر زمان‌اجرا ندارند.
+- ۴۹ ویژوال SVG فارسی به‌صورت پوستر WebP از پیش رندر شده‌اند تا mount صدها گرهٔ SVG در هر تعویض حذف شود؛ پوسترها در RTL آینه می‌شوند.
+- تغییر اسلاید با `startTransition` انجام می‌شود تا کار React قابل‌تقسیم و بدون long task باشد.
+- لایهٔ بصری با `contain: layout paint` از بازچینش متن جدا شده است.
+- تصاویر اسلاید بعدی در پس‌زمینه preload و decode می‌شوند.
 
-1. Push the repository to GitHub with the default branch named `main`.
-2. In **Settings → Pages**, set **Source** to **GitHub Actions**.
-3. Push to `main`, or run the **Deploy presentation to GitHub Pages** workflow manually from the Actions tab.
-4. The workflow installs dependencies, builds the site, uploads `dist/` and deploys it. The deployed URL is shown in the workflow's `github-pages` environment.
+### Lighthouse Desktop
 
-`vite.config.ts` uses `base: "./"`, so the same build works at a user site (`https://user.github.io/`) and a project subpath (`https://user.github.io/repository/`). Assets are requested relative to the deployed `index.html`; no hard-coded repository name is required.
+| نسخه | Performance | Accessibility | Best Practices | SEO | TBT | CLS |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| قبل — انگلیسی | ۹۷ | ۱۰۰ | ۱۰۰ | ۹۲ | ۸۰ms | ۰٫۰۲ |
+| بعد — فارسی پیش‌فرض | **۹۸** | **۱۰۰** | ۱۰۰ | ۹۱ | **۱۰ms** | **۰٫۰۰۱** |
+| بعد — انگلیسی | **۹۹** | **۱۰۰** | ۱۰۰ | ۹۲ | **۰ms** | ۰٫۰۱۲ |
 
-The workflow is in [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml). Deployment has not been performed in this workspace because there is no remote repository; the local production build and subpath asset resolution have been verified.
+گزارش‌های کامل JSON و HTML در [`reports/`](reports/) هستند. در سنجش ۵۰ تعویض اسلاید، میانگین فاصلهٔ فریم ۱۶٫۶ms و صدک ۹۵ برابر ۱۶٫۸ms بود؛ در آخرین اجرا هیچ long task بالای ۵۰ms در طول پیمایش ثبت نشد.
 
-## Quality assurance
+## خروجی PDF و پاورپوینت
 
-A browser-level QA pass covers all 50 slides at 1920×1080, 1600×900, 1366×768, 1024×768 and 390×844, plus navigation, overlays, reduced motion, reference scrolling and asset loading. The results and the exact checks performed are documented in [`QA.md`](QA.md).
+نوار خروجی در پایین صفحه ثابت است و با `inset-inline-start` جای‌گذاری می‌شود؛ در چاپ پنهان است و روی موبایل بالای داک قرار می‌گیرد.
 
-## Assumptions
+### PDF
 
-- The lecture is delivered in English and uses a 16:9 projector as the primary display.
-- The site is intentionally static; there is no attendance, analytics or persistence layer.
-- Where a public case remains contested, the slide reports the documented finding and labels interpretation.
-- Photographs are illustrative. The deck does not imply that a stock photograph depicts a named real-world event.
+- بدون کتابخانه.
+- یک شاخهٔ چاپ موقت از همان داده ساخته می‌شود: جلد + ۵۰ صفحهٔ A4 افقی، هر اسلاید یک صفحه، نام بخش بالای عنوان و یادداشت مدرس با جداکنندهٔ خط‌چین.
+- متن انتخاب‌پذیر و شکل‌دهی فارسی در چاپ حفظ می‌شود.
+- `document.title` موقتاً نام فایل می‌شود و پس از `afterprint` بازمی‌گردد.
 
-## Licence
+### پاورپوینت
 
-The presentation code and original written content are provided for educational use. Third-party photographs retain the licences recorded in [`public/IMAGE_CREDITS.md`](public/IMAGE_CREDITS.md). Academic works remain the property of their respective authors and publishers.
+- `pptxgenjs@3.12.0` فقط با نخستین کلیک و با تزریق پویای `<script>` از jsDelivr (و در صورت خطا unpkg) بارگیری می‌شود؛ به باندل اولیه اضافه نشده است.
+- چیدمان ۱۶:۹ سفارشی با `defineLayout` و ابعاد **۱۳٫۳۳۳ × ۷٫۵ اینچ** تعریف می‌شود؛ از مقدار پیش‌فرض ۱۰ × ۵٫۶۲۵ اینچ استفاده نمی‌شود.
+- فونت `Vazirmatn`، `rtlMode: true` و `align: "right"` در متن اصلی و در options هر آیتم فهرست تکرار می‌شود.
+- یادداشت مدرس با `addNotes` ذخیره می‌شود.
+- نام فایل فارسی: `ارائه-فناوری-مسئولانه.pptx`.
+- اگر وزیرمتن روی رایانهٔ مقصد نصب نباشد، پاورپوینت فونت جایگزین می‌کند؛ این نکته کنار دکمه ذکر شده است.
+- هنگام ساخت، دکمه غیرفعال و متن «در حال ساخت فایل…» می‌شود؛ نتیجه یا خطا با توست کوتاه اعلام می‌شود.
+
+### قرارداد داده
+
+```js
+window.__PRESENTATION__ = {
+  title,
+  subtitle,
+  slides: [{ kind, section, title, bullets, body, notes }],
+};
+```
+
+داده فقط متن ساده است و برای هر دو زبان در دسترس قرار می‌گیرد.
+
+## انتشار در GitHub Pages
+
+1. تغییرها را روی شاخهٔ `main` قرار دهید و push کنید.
+2. در GitHub به **Settings → Pages** بروید.
+3. در **Source** گزینهٔ **GitHub Actions** را انتخاب کنید.
+4. گردش‌کار **Deploy presentation to GitHub Pages** را اجرا کنید یا با push به `main` آن را فعال کنید.
+
+فایل گردش‌کار: [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml). این گردش‌کار با Node 22، `npm ci`، `npm run build` و آپلود `dist/` سایت را منتشر می‌کند.
+
+`vite.config.ts` از `base: "./"` استفاده می‌کند و مسیر عکس‌ها، پوسترها و مستندات با `document.baseURI` حل می‌شود؛ بنابراین سایت هم در ریشه و هم در زیرمسیر مخزن کار می‌کند. نسخهٔ تولیدی در زیرمسیر `/repo/` به‌صورت محلی آزمایش شده است.
+
+> انتشار زنده در این محیط انجام نشد؛ فقط ساخت تولیدی و رفتار زیرمسیر به‌صورت محلی بررسی شد. پس از push، وضعیت گردش‌کار را در تب Actions ببینید.
+
+## مجوز و اعتبارها
+
+کد و محتوای اصلی برای استفادهٔ آموزشی ارائه شده‌اند. عکس‌ها مجوزهای خود را دارند و در [`public/IMAGE_CREDITS.md`](public/IMAGE_CREDITS.md) ثبت شده‌اند. پوسترهای بصری از SVGهای اصلی همین پروژه رندر شده‌اند و اثر شخص ثالث نیستند. منابع دانشگاهی متعلق به نویسندگان و ناشران خود هستند.

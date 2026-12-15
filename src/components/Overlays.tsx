@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { ArrowRight, BookOpen, ExternalLink, Search, X } from "lucide-react";
-import { ACT_ORDER, ACTS } from "../data/acts";
+import { ACT_ORDER } from "../data/acts";
 import { CORE_REFERENCES, getReference, REFERENCES } from "../data/references";
-import { SLIDES } from "../data/slides";
+import { useLanguage } from "../content/languageContext";
+import { formatNumber } from "../content/format";
 import type { ActId } from "../types";
 
 interface OverlayProps {
@@ -70,8 +71,9 @@ interface CloseButtonProps {
 }
 
 function CloseButton({ onClick }: CloseButtonProps) {
+  const { content } = useLanguage();
   return (
-    <button type="button" className="overlay__close" onClick={onClick} aria-label="Close panel" data-autofocus>
+    <button type="button" className="overlay__close" onClick={onClick} aria-label={content.ui.closePanel} data-autofocus>
       <X size={20} strokeWidth={1.4} />
     </button>
   );
@@ -85,29 +87,31 @@ interface OverviewProps {
 }
 
 export function Overview({ open, currentIndex, onClose, onSelect }: OverviewProps) {
+  const { content, lang } = useLanguage();
+  const { ui, acts, slides } = content;
   return (
-    <Overlay open={open} onClose={onClose} label="Slide index" className="overlay__panel--overview">
+    <Overlay open={open} onClose={onClose} label={ui.slideIndex} className="overlay__panel--overview">
       <div className="overlay__header">
         <div>
-          <span className="overline">Navigation</span>
-          <h2>All 50 slides</h2>
-          <p>Seven acts · one argument about the moral life of software.</p>
+          <span className="overline">{ui.navigation}</span>
+          <h2>{ui.allSlides}</h2>
+          <p>{ui.overviewSubtitle}</p>
         </div>
         <CloseButton onClick={onClose} />
       </div>
       <div className="overview">
         {ACT_ORDER.map((actId) => {
-          const act = ACTS[actId];
-          const actSlides = SLIDES.filter((slide) => slide.act === actId);
+          const act = acts[actId];
+          const actSlides = slides.filter((slide) => slide.act === actId);
           return (
             <section key={actId} className="overview__act" style={{ "--act": act.accent } as CSSProperties}>
               <header className="overview__act-head">
-                <span className="overview__act-num">ACT {actId}</span>
+                <span className="overview__act-num">{ui.act} {actId}</span>
                 <div>
                   <h3>{act.title}</h3>
                   <p>{act.subtitle}</p>
                 </div>
-                <span className="overview__act-range">{act.range}</span>
+                <span className="overview__act-range">{formatNumber(act.range, lang)}</span>
               </header>
               <div className="overview__grid">
                 {actSlides.map((slide) => {
@@ -120,7 +124,7 @@ export function Overview({ open, currentIndex, onClose, onSelect }: OverviewProp
                       onClick={() => onSelect(index)}
                       aria-current={index === currentIndex ? "true" : undefined}
                     >
-                      <span className="overview__card-num">{String(slide.n).padStart(2, "0")}</span>
+                      <span className="overview__card-num">{formatNumber(String(slide.n).padStart(2, "0"), lang)}</span>
                       <span className="overview__card-title">{slide.title}{slide.titleAccent ? ` ${slide.titleAccent}` : ""}</span>
                       <span className="overview__card-meta">{slide.section}</span>
                       <ArrowRight className="overview__card-arrow" size={14} strokeWidth={1.4} />
@@ -143,6 +147,8 @@ interface ArchiveProps {
 }
 
 export function ReferenceArchive({ open, onClose, initialFocus }: ArchiveProps) {
+  const { content, lang } = useLanguage();
+  const { ui, acts } = content;
   const [query, setQuery] = useState(() => {
     const reference = initialFocus ? getReference(initialFocus) : undefined;
     return reference ? reference.authors.split(",")[0].trim() : "";
@@ -158,12 +164,12 @@ export function ReferenceArchive({ open, onClose, initialFocus }: ArchiveProps) 
   }, [query, actFilter]);
 
   return (
-    <Overlay open={open} onClose={onClose} label="Complete source library" className="overlay__panel--archive">
+    <Overlay open={open} onClose={onClose} label={ui.sourceLibrary} className="overlay__panel--archive">
       <div className="overlay__header overlay__header--sticky">
         <div>
-          <span className="overline">APA 7 · Complete bibliography</span>
-          <h2>Source library <span className="overlay__count">{filtered.length}</span></h2>
-          <p>Every reference used across the presentation, plus further reading.</p>
+          <span className="overline">{ui.completeBibliography}</span>
+          <h2>{ui.sourceLibrary} <span className="overlay__count">{formatNumber(filtered.length, lang)}</span></h2>
+          <p>{ui.everyReference}</p>
         </div>
         <CloseButton onClick={onClose} />
       </div>
@@ -171,23 +177,23 @@ export function ReferenceArchive({ open, onClose, initialFocus }: ArchiveProps) 
       <div className="archive-controls">
         <label className="search-field">
           <Search size={16} strokeWidth={1.5} aria-hidden="true" />
-          <span className="sr-only">Search references</span>
+          <span className="sr-only">{ui.searchReferences}</span>
           <input
             type="search"
-            placeholder="Search authors, titles, years…"
+            placeholder={ui.searchPlaceholder}
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             data-autofocus
           />
         </label>
-        <div className="filter-row" role="group" aria-label="Filter by act">
-          <button type="button" className={actFilter === "ALL" ? "filter-chip is-active" : "filter-chip"} onClick={() => setActFilter("ALL")}>All acts</button>
+        <div className="filter-row" role="group" aria-label={ui.filterByAct}>
+          <button type="button" className={actFilter === "ALL" ? "filter-chip is-active" : "filter-chip"} onClick={() => setActFilter("ALL")}>{ui.allActs}</button>
           {ACT_ORDER.map((actId) => (
             <button
               type="button"
               key={actId}
               className={actFilter === actId ? "filter-chip is-active" : "filter-chip"}
-              style={{ "--act": ACTS[actId].accent } as CSSProperties}
+              style={{ "--act": acts[actId].accent } as CSSProperties}
               onClick={() => setActFilter(actId)}
             >
               {actId}
@@ -198,7 +204,7 @@ export function ReferenceArchive({ open, onClose, initialFocus }: ArchiveProps) 
 
       <div className="archive-list">
         {filtered.map((reference, index) => (
-          <article key={reference.id} className="archive-entry" id={`ref-${reference.id}`}>
+          <article key={reference.id} className="archive-entry" id={`ref-${reference.id}`} lang="en" dir="ltr">
             <span className="archive-entry__num">{String(index + 1).padStart(2, "0")}</span>
             <div className="archive-entry__body">
               <p className="archive-entry__citation">
@@ -222,7 +228,7 @@ export function ReferenceArchive({ open, onClose, initialFocus }: ArchiveProps) 
             </div>
           </article>
         ))}
-        {filtered.length === 0 && <p className="archive-empty">No references match that search.</p>}
+        {filtered.length === 0 && <p className="archive-empty">{ui.noReferences}</p>}
       </div>
     </Overlay>
   );
@@ -235,44 +241,46 @@ interface ReferenceModalProps {
 }
 
 export function ReferenceModal({ referenceId, onClose, onOpenArchive }: ReferenceModalProps) {
+  const { content } = useLanguage();
+  const { ui } = content;
   const reference = referenceId ? getReference(referenceId) : null;
   return (
-    <Overlay open={Boolean(reference)} onClose={onClose} label="Source reference" className="overlay__panel--reference">
+    <Overlay open={Boolean(reference)} onClose={onClose} label={ui.sourceNote} className="overlay__panel--reference">
       {reference && (
         <>
           <div className="overlay__header">
             <div>
-              <span className="overline">Source note</span>
+              <span className="overline">{ui.sourceNote}</span>
               <h2>{reference.short}</h2>
             </div>
             <CloseButton onClick={onClose} />
           </div>
           <div className="reference-detail">
-            <p className="reference-detail__citation">
+            <p className="reference-detail__citation" lang="en" dir="ltr">
               {reference.authors} ({reference.year}). <em>{reference.title}</em>. {reference.publisher}.
             </p>
             <div className="reference-detail__meta">
-              <span>Relevant to</span>
+              <span>{ui.relevantTo}</span>
               {reference.tags.map((tag) => <i key={tag}>Act {tag}</i>)}
             </div>
             <div className="reference-detail__links">
               {reference.doi && (
                 <a href={`https://doi.org/${reference.doi}`} target="_blank" rel="noreferrer" className="text-link">
-                  Open DOI <ExternalLink size={14} strokeWidth={1.5} />
+                  {ui.openDoi} <ExternalLink size={14} strokeWidth={1.5} />
                 </a>
               )}
               {reference.url && (
                 <a href={reference.url} target="_blank" rel="noreferrer" className="text-link">
-                  Open source <ExternalLink size={14} strokeWidth={1.5} />
+                  {ui.openSource} <ExternalLink size={14} strokeWidth={1.5} />
                 </a>
               )}
             </div>
           </div>
           <div className="reference-detail__footer">
             <button type="button" className="button" onClick={onOpenArchive}>
-              <BookOpen size={16} strokeWidth={1.5} /> Browse the full source library
+              <BookOpen size={16} strokeWidth={1.5} /> {ui.browseArchive}
             </button>
-            <button type="button" className="button button--ghost" onClick={onClose}>Close</button>
+            <button type="button" className="button button--ghost" onClick={onClose}>{ui.close}</button>
           </div>
         </>
       )}
@@ -283,30 +291,28 @@ export function ReferenceModal({ referenceId, onClose, onOpenArchive }: Referenc
 interface HelpProps {
   open: boolean;
   onClose: () => void;
+  lightMode: boolean;
+  onToggleLightMode: () => void;
 }
 
-const SHORTCUTS = [
-  ["→ / Space", "Next slide"],
-  ["←", "Previous slide"],
-  ["Home / End", "First / last slide"],
-  ["O", "Open slide index"],
-  ["F", "Toggle fullscreen"],
-  ["?", "Open this help panel"],
-  ["Esc", "Close overlay / exit fullscreen"],
-];
-
-export function HelpPanel({ open, onClose }: HelpProps) {
+export function HelpPanel({ open, onClose, lightMode, onToggleLightMode }: HelpProps) {
+  const { content, lang } = useLanguage();
+  const { ui } = content;
   return (
-    <Overlay open={open} onClose={onClose} label="Keyboard help" className="overlay__panel--help">
+    <Overlay open={open} onClose={onClose} label={ui.keyboardHelp} className="overlay__panel--help">
       <div className="overlay__header">
         <div>
-          <span className="overline">Presentation controls</span>
-          <h2>Keyboard & accessibility</h2>
+          <span className="overline">{ui.presentationControls}</span>
+          <h2>{ui.keyboardAccessibility}</h2>
         </div>
         <CloseButton onClick={onClose} />
       </div>
+      <button type="button" className={`effect-switch ${lightMode ? "is-on" : ""}`} aria-pressed={lightMode} onClick={onToggleLightMode}>
+        <span>{lightMode ? ui.lightModeOn : ui.lightModeOff}</span>
+        <small>{ui.effectsDescription}</small>
+      </button>
       <div className="shortcut-list">
-        {SHORTCUTS.map(([key, action]) => (
+        {ui.shortcuts.map(([key, action]) => (
           <div key={key} className="shortcut">
             <kbd>{key}</kbd>
             <span>{action}</span>
@@ -314,15 +320,14 @@ export function HelpPanel({ open, onClose }: HelpProps) {
         ))}
       </div>
       <p className="help-note">
-        The presentation also supports mouse, trackpad and swipe navigation. Motion respects your
-        operating-system reduced-motion setting. No analytics, tracking or external requests are used.
+        {ui.helpNote}
         <a className="text-link help-credits" href={`${import.meta.env.BASE_URL}IMAGE_CREDITS.md`} target="_blank" rel="noreferrer">
-          Image credits <ExternalLink size={11} strokeWidth={1.5} />
+          {ui.imageCredits} <ExternalLink size={11} strokeWidth={1.5} />
         </a>
       </p>
       <div className="help-footer">
-        <span>{SLIDES.length} slides · 7 acts · approximately 60 minutes</span>
-        <span>{CORE_REFERENCES.length} core sources · {REFERENCES.length} in the archive</span>
+        <span>{ui.footerSlides}</span>
+        <span>{formatNumber(CORE_REFERENCES.length, lang)} {ui.coreSources} · {formatNumber(REFERENCES.length, lang)} {ui.inArchive}</span>
       </div>
     </Overlay>
   );

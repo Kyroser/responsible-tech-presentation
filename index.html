@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="fa" dir="rtl">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
@@ -7,16 +7,36 @@
     <meta name="theme-color" content="#070707" />
     <meta
       name="description"
+      lang="fa"
+      content="ارائهٔ سینمایی و دانشگاهی ۵۰ اسلایدی دربارهٔ اخلاق در طراحی نرم‌افزار، حریم خصوصی، عدالت الگوریتمی، دسترس‌پذیری، امنیت، پایداری و فناوری مسئولانه."
+    />
+    <meta
+      name="description"
+      lang="en"
       content="A 50-slide cinematic academic presentation on ethics in software design, privacy, algorithmic fairness, accessibility, security, sustainability and responsible technology."
     />
     <meta name="author" content="Ethics in Software Design" />
-    <meta property="og:title" content="Ethics in Software Design & Responsible Technology" />
+    <meta property="og:title" content="اخلاق در طراحی نرم‌افزار و فناوری مسئولانه" />
     <meta
       property="og:description"
-      content="A 50-slide cinematic academic lecture on the moral life of software. Seven acts, documented cases and practical frameworks."
+      content="ارائهٔ ۵۰ اسلایدی دربارهٔ زندگی اخلاقی نرم‌افزار؛ هفت پرده، پرونده‌های مستند و چارچوب‌های عملی."
     />
     <meta property="og:type" content="website" />
-    <title>Ethics in Software Design & Responsible Technology</title>
+    <script>
+      (function () {
+        try {
+          var param = new URLSearchParams(window.location.search).get("lang");
+          var stored = window.localStorage.getItem("language");
+          var lang = param === "en" || param === "fa" ? param : stored === "en" ? "en" : "fa";
+          document.documentElement.lang = lang;
+          document.documentElement.dir = lang === "fa" ? "rtl" : "ltr";
+        } catch (error) {
+          document.documentElement.lang = "fa";
+          document.documentElement.dir = "rtl";
+        }
+      })();
+    </script>
+    <title>اخلاق در طراحی نرم‌افزار و فناوری مسئولانه</title>
   </head>
   <body>
     <div id="root"></div>

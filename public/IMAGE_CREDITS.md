@@ -30,5 +30,7 @@ All photographs are locally hosted and used as illustrative atmosphere. They do 
 - The Rawpixel photographs are released under the CC0 1.0 public-domain dedication. Attribution is not required, but provenance is recorded here for transparency.
 - `access.webp` is by Akos Kokai and is licensed under [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/). It has been resized and colour-treated; the crop does not alter the subject.
 - No third-party images are loaded at runtime. The site makes no external image requests.
+- `public/images/duo/` contains grayscale, darkened WebP derivatives of the same photographs, used by the Persian performance mode. No new source images were introduced.
+- `public/visuals/` contains 49 original WebP posters rendered from this project’s own SVG diagrams. They are not third-party assets and contain no embedded labels.
 
 If an image credit needs correcting, update `src/data/photos.ts` and this file together.

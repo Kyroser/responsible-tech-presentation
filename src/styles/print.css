@@ -1,0 +1,135 @@
+.print-deck {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 11mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+    overflow: visible !important;
+  }
+
+  .app,
+  .export-bar,
+  .toast {
+    display: none !important;
+  }
+
+  .print-deck {
+    display: block;
+    color: #111111;
+    background: #ffffff;
+    font-family: var(--font-sans);
+  }
+
+  .print-page {
+    display: flex;
+    flex-direction: column;
+    width: 275mm;
+    height: 187mm;
+    padding: 4mm 2mm 6mm;
+    break-after: page;
+    page-break-after: always;
+    overflow: hidden;
+  }
+
+  .print-page:last-child {
+    break-after: auto;
+    page-break-after: auto;
+  }
+
+  .print-kicker,
+  .print-section,
+  .print-notes-label {
+    color: #8a3a24;
+    font-family: var(--font-mono);
+    font-size: 8pt;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .print-cover-title {
+    max-width: 225mm;
+    margin-top: 12mm;
+    font-family: var(--font-display);
+    font-size: 36pt;
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+  }
+
+  .print-cover-rule {
+    width: 46mm;
+    height: 1px;
+    margin: 10mm 0;
+    background: #111111;
+  }
+
+  .print-cover-meta {
+    color: #555555;
+    font-size: 10pt;
+  }
+
+  .print-page--cover {
+    justify-content: center;
+  }
+
+  .print-title {
+    max-width: 245mm;
+    margin-top: 3mm;
+    font-family: var(--font-display);
+    font-size: 23pt;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+  }
+
+  .print-bullets {
+    display: grid;
+    gap: 2mm;
+    margin-top: 5mm;
+    padding-inline-start: 5mm;
+    list-style: disc;
+    font-size: 11pt;
+    line-height: 1.45;
+  }
+
+  .print-body {
+    margin-top: 4mm;
+    font-size: 9.5pt;
+    line-height: 1.55;
+    color: #333333;
+    white-space: pre-line;
+  }
+
+  .print-notes {
+    margin-top: auto;
+    padding-top: 3mm;
+    border-top: 1px dashed #999999;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: #555555;
+  }
+
+  .print-notes p {
+    margin-top: 1mm;
+    white-space: pre-line;
+  }
+
+  html[dir="rtl"] .print-deck {
+    direction: rtl;
+    text-align: end;
+    font-family: "Vazirmatn", var(--font-sans);
+  }
+
+  html[dir="rtl"] .print-title,
+  html[dir="rtl"] .print-cover-title {
+    font-family: "Vazirmatn", var(--font-sans);
+    font-weight: 800;
+    letter-spacing: 0;
+  }
+}

@@ -5,6 +5,9 @@ import "@fontsource-variable/fraunces/wght-italic.css";
 import "@fontsource-variable/archivo/wght.css";
 import "@fontsource/ibm-plex-mono/400.css";
 import "@fontsource/ibm-plex-mono/500.css";
+import "@fontsource/vazirmatn/400.css";
+import "@fontsource/vazirmatn/500.css";
+import "@fontsource/vazirmatn/800.css";
 import "./styles/index.css";
 import App from "./App";
 

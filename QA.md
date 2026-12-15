@@ -1,170 +1,203 @@
 # Quality Assurance Report
 
 **Project:** Ethics in Software Design & Responsible Technology
-**Build:** React 19 + Vite 8 + TypeScript, static production build
-**QA date:** 13 December 2026
-**Scope:** 50-slide presentation, navigation, overlays, references, accessibility, responsive layouts, photography and GitHub Pages readiness
+**Repository:** `kyroser/responsible-tech-presentation`
+**Build:** React 19.2 + Vite 8 + TypeScript, static production build
+**QA date:** 14 December 2026
+**Scope:** 50 slides in English and Persian, RTL, content condensation, navigation, overlays, exports, accessibility, responsive layouts, performance and GitHub Pages readiness
 
 ## 1. Build and static analysis
 
 | Check | Result |
 | --- | --- |
-| Clean dependency install (`npm ci` in a fresh copy) | Pass — 36 packages installed |
-| TypeScript production build (`npm run build`) | Pass |
-| Vite production bundle | Pass — 59 files in `dist/` |
+| Clean dependency install (`npm ci` in a fresh copy) | Pass — 37 packages |
+| Production build (`npm run build`) | Pass |
+| Production output | `dist/`, local assets only |
 | Lint (`npm run lint`, Oxlint) | Pass — 0 errors, 0 warnings |
-| Workflow YAML parse | Pass — `build` and `deploy` jobs detected |
-| Console errors during browser QA | 0 |
-| Failed network requests during browser QA | 0 |
-| HTTP 4xx/5xx responses during browser QA | 0 |
+| GitHub Actions YAML | Valid `build` + `deploy` jobs |
+| Runtime console errors during 500 slide loads | 0 |
+| Failed network requests | 0 |
+| HTTP 4xx/5xx responses | 0 |
 
-The clean-install check was run in `/tmp/kilo/ci` from a copy of the repository without `node_modules` or `dist`, reproducing the GitHub Actions build path.
+The `npm ci` check was run in `/tmp/kilo/ci2` from a copy without `node_modules` or `dist`, matching the workflow path.
 
-## 2. Slide completeness
+## 2. Slide and bilingual completeness
 
 | Check | Result |
 | --- | --- |
 | Slide count | 50 |
-| Slide numbering | Exactly 1–50, no gaps, no duplicates |
-| Acts | VII acts, 7/7/7/8/6/7/8 slides |
-| Unique slide titles | 50 |
-| Placeholder content | None found |
-| Substantive copy | Every content slide has thesis, body prose, support content and source chips |
-| Case-study slides | Cambridge Analytica, facial recognition/Gender Shades, COMPAS, Amazon recruiting, Horizon/Post Office, Therac-25, Boeing 737 MAX, Flock/Flash Crash, Robles v. Domino's |
-| Quantitative claims | Key figures traced to WebAIM (2026), IEA (2024), NIST, ProPublica, Dressel & Farid, Buolamwini & Gebru, Obermeyer et al., ACM/IEEE and official enforcement documents |
-| Source integrity | All 86 reference IDs used; no source ID missing from the library |
-| Citation format | APA 7-style entries on slide 50 and in the searchable archive |
+| Slide order | Unchanged |
+| English slide text and source numbering | Unchanged; English data modules were not edited |
+| Persian keys | 50 / 50 |
+| Persian visible content | Title + thesis + exactly 3 points on slides 1–49; slide 50 uses its full reference layout |
+| Persian visible word cap | Pass — maximum measured 79 words; hard ceiling 90 |
+| Persian body | Present in hidden full-text layer and opened through «توضیح بیشتر» |
+| Persian body visible by default | No |
+| Persian source slide / archive | Present in both languages; APA records remain in English |
+| Language state | `?lang=fa` / `?lang=en` + `localStorage`, FA/EN toggle in the header |
+| `lang` / `dir` | `fa`/`rtl` or `en`/`ltr`; set before paint by a small head script and confirmed in React |
+| Persian numerals | ۰–۹, decimal `٫`, percent `٪` in Persian strings and UI counts |
+| Glossary | 12 fixed terms in `src/content/glossary.js` |
+| ZWNJ | Checked across Persian content and UI copy |
 
-The presentation contains **86 references**, **41 core references** printed on slide 50, and per-slide source chips for every factual slide. Slide 50 opens the complete archive; the archive is searchable, filterable by act and includes DOI/URL links.
+The English source remains the previous 50-slide content. The bilingual layer adds a separate Persian rendering; it does not rewrite English data or reorder slides.
 
-## 3. Academic review notes
+## 3. Browser and responsive layout QA
 
-- The WebAIM figure was updated to the **February 2026** Million report (95.9% of home pages with detected WCAG 2 failures).
-- The Horizon case cites both the **Post Office (Horizon System) Offences Act 2024** and the **Post Office Horizon IT Inquiry**.
-- Contested cases use careful language: the Cambridge Analytica slide notes that claims about psychographic targeting effectiveness remain contested; the COMPAS slide separates the ProPublica analysis, Northpointe's dispute, independent research and the fairness trade-off.
-- The “nudge becomes manipulation” line is explicitly labelled an analytical summary rather than a quotation.
-- Photographs are labelled as illustrative atmosphere and do not imply that a stock image depicts a named event.
+Tested in headless Chromium against the production build.
 
-## 4. Browser and responsive layout QA
+| Viewport | English | Persian | Result |
+| --- | ---: | ---: | --- |
+| 1920×1080 desktop | 50 | 50 | Pass |
+| 1600×900 projector | 50 | 50 | Pass |
+| 1366×768 laptop | 50 | 50 | Pass |
+| 1024×768 tablet | 50 | 50 | Pass |
+| 390×844 mobile | 50 | 50 | Pass |
 
-Tested in headless Chromium via Playwright against the production build.
+**500 slide loads total.** Checks included:
 
-| Viewport | Slides checked | Result |
-| --- | --- | --- |
-| 1920×1080 desktop | 50 | Pass — no overflow or clipping |
-| 1600×900 projector | 50 | Pass — no overflow or clipping |
-| 1366×768 laptop | 50 | Pass — no overflow or clipping |
-| 1024×768 tablet | 50 | Pass — no overflow or clipping |
-| 390×844 mobile | 50 | Pass — no horizontal overflow; vertical document scroll works as intended |
+- No horizontal document overflow.
+- No text clipped outside the viewport at desktop sizes.
+- No unintended overlap of copy, support panels, bottom line or export bar.
+- Slide bounds fit within the stage at desktop sizes.
+- All 49 Persian visual posters and all 20 Persian photo derivatives load with non-zero natural dimensions.
+- English visual SVGs still render.
+- Slide 50 reference grid scrolls vertically without horizontal overflow and is keyboard-focusable.
+- Persian condensed slides keep the body hidden and expose «توضیح بیشتر».
+- English slides keep the body, support and quote/note content.
+- Mobile vertical scrolling reaches all content; no horizontal scroll.
+- Export bar sits in the fixed dock on desktop and above the dock on mobile.
+- No dock/export overlap after retaining the hidden meta grid cell.
 
-Checks included:
+## 4. Accessibility QA
 
-- Slide bounds within the stage at desktop/projector sizes.
-- No horizontal document overflow at any tested width.
-- No text elements outside the viewport at desktop sizes.
-- No unintended overlap between copy, support panels, metrics and opening index.
-- Opening slide copy clears the three-item lecture index at every tested desktop size.
-- All 24 photo placements load (20 unique local WebP files); no broken image requests.
-- All 50 slides have one `h1` (slide 50 is the reference layout).
-- Slide 50’s reference grid scrolls vertically without horizontal overflow; its scroll region is keyboard-focusable.
-- Muted source and visual metadata remain within their containers.
-- 50 distinct slide screenshots were generated and inspected for content presence and variation; no duplicates or blank frames.
+`@axe-core/playwright` was run with WCAG 2.0 A/AA, WCAG 2.1 A/AA and WCAG 2.2 AA rules on:
+
+- slides 1, 8, 25, 30 and 50 in both languages;
+- the Persian full-text dialog;
+- the slide index;
+- the complete archive;
+- the help panel and light-mode switch.
+
+**18 audited states, 0 violations.**
+
+Additional checks:
+
+- One `h1` per content slide; slide titles announced through `aria-live`.
+- Decorative visuals and SVG diagrams are `aria-hidden`.
+- Persian text uses Vazirmatn at 800 for headings; Persian line-height is at least 1.9.
+- Projector point text is at least 24px at 1600×900 and 1920×1080.
+- Photo credits meet WCAG AA contrast; source/licence links are keyboard reachable.
+- Language toggle exposes `aria-pressed`; the effect switch exposes `aria-pressed`.
+- Focus returns to the source chip or archive button after closing overlays.
+- The native full-text dialog traps focus and blocks slide navigation while open.
+- `Esc` closes overlays, closes the full-text dialog, and exits fullscreen.
+- `prefers-reduced-motion` removes GSAP/WAAPI/CSS motion.
+- No analytics, tracking, ads or third-party runtime requests.
+- Reference records are marked `lang="en" dir="ltr"` inside the Persian interface so assistive technology pronounces them correctly.
 
 ## 5. Navigation and interaction QA
 
 | Test | Result |
 | --- | --- |
-| `→` next slide | Pass |
-| `←` previous slide | Pass |
-| `Space` next slide | Pass |
-| `Space` on a focused source chip | Pass — opens reference without advancing the slide |
-| `Space` on the next button | Pass — advances exactly one slide |
-| `Home` first slide | Pass |
-| `End` last slide | Pass |
-| `O` opens slide index with 50 cards | Pass |
-| `?` opens keyboard help | Pass |
-| `F` enters fullscreen; `Esc` exits | Pass in Chromium |
-| `Esc` closes help, index, archive and reference modal | Pass |
-| `Esc` closes archive while the search input has focus | Pass |
-| Clicking dock previous/next | Pass |
-| Clicking a source chip opens the correct reference | Pass |
-| Reference modal exposes DOI/URL links | Pass |
-| Archive search filters 86 references | Pass — e.g. “Nissenbaum” returns 1 result |
-| Archive Escape returns focus and closes | Pass |
-| Hash deep link (`/#/slide/37`) opens Safety by design | Pass |
-| Touch swipe implementation | Present; mouse/keyboard path verified in automation |
-| Overlay focus trap | Pass — 12 consecutive Tab presses stayed inside the panel |
+| `→` / `Space` next in English | Pass |
+| `←` / `PageUp` previous in English | Pass |
+| `←` next and `→` previous in Persian RTL | Pass |
+| `Home` / `End` | Pass |
+| `O` slide index | Pass |
+| `?` help panel | Pass |
+| `F` / fullscreen button | Pass in Chromium |
+| `Esc` from archive search input | Pass |
+| `Space` on a focused source chip or nav button | Pass; native activation only, no double navigation |
+| Touch swipe direction reverses in RTL | Implemented; mouse/keyboard paths verified |
+| Source chip and modal links | Pass |
+| Archive search | Pass — e.g. “Nissenbaum” filters to one record |
+| Full-text dialog blocks arrow-key slide changes | Pass |
+| Hash deep link | Pass |
+| Language toggle preserves the current slide | Pass |
+| Language persistence after reload | Pass |
 
-## 6. Accessibility QA
+## 6. Performance
 
-`@axe-core/playwright` was run with the WCAG 2.0 A/AA and WCAG 2.1 A/AA rule sets on slides 1, 8, 25, 30 and 50, plus the slide index, source archive, help panel and reference modal.
+### Lighthouse Desktop
 
-**Result: 0 violations across all tested states.**
+| Version | Performance | Accessibility | Best Practices | SEO | TBT | CLS |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Before — English | 97 | 100 | 100 | 92 | 80 ms | 0.02 |
+| After — Persian default | **98** | **100** | 100 | 91 | **10 ms** | **0.001** |
+| After — English | **99** | **100** | 100 | 92 | **0 ms** | 0.012 |
 
-Additional checks:
+Full reports: [`reports/lighthouse-before.report.html`](reports/lighthouse-before.report.html), [`reports/lighthouse-after-fa.report.html`](reports/lighthouse-after-fa.report.html), [`reports/lighthouse-after-en.report.html`](reports/lighthouse-after-en.report.html) and matching JSON files.
 
-- Skip link present and moves focus to main slide content.
-- Semantic `article`, `h1`, navigation/button labels and dialog roles.
-- Focus-visible outlines are defined globally.
-- Reference archive and help panel trap Tab focus and restore prior focus on close.
-- Scrollable reference list has `tabIndex={0}` and an accessible label.
-- Photo credits meet contrast after correction; source and licence links are keyboard reachable.
-- `prefers-reduced-motion: reduce` removes the intro, act curtain and GSAP transforms; content remains visible and static.
-- All decorative SVG is hidden from assistive technology; figures have text labels and photographs have meaningful alt text.
-- No analytics, tracking scripts, advertising or third-party runtime requests.
+### Runtime measurements
 
-## 7. Art direction and motion
+- 50-slide Persian traversal at 1600×900: **no long task above 50 ms** in the final run.
+- Frame pacing over 194 frames during repeated slide changes: average **16.6 ms**, p95 **16.8 ms**, one 33.3 ms frame.
+- Default light mode: **no GSAP request**; GSAP is loaded only after the user disables light mode.
+- Only the current slide is mounted; overlays, exports, GSAP and the English SVG library are dynamic chunks.
+- 49 Persian diagrams are pre-rendered WebP posters; the full SVG component tree is not mounted in Persian mode.
+- Persian photos are pre-graded 900px WebP derivatives; no runtime `filter` or `backdrop-filter` is applied to them.
+- Act curtain and GSAP timeline are disabled in default light mode; the CSS entry is one-shot.
+- React `startTransition` breaks slide commits into yielding work.
+- Visual layer uses `contain: layout paint`.
+- Next-slide photo/poster is preloaded and `decode()`d.
 
-- Custom visual identity: Fraunces display serif, Archivo reading face, IBM Plex Mono metadata and a warm-bone-on-charcoal palette.
-- Seven act accents: ember, brass, cold water, signal green, flesh and neon, blueprint, violet hour.
-- 50 original SVG figures, with photo-backed visual frames on 24 slides to preserve contrast between photographic and diagram-only compositions.
-- Local WebP photography is downsized, monochrome-graded and masked behind the diagrams; full-bleed atmospheric hero photographs appear on the opening and closing slides.
-- GSAP transition timeline: slide fade/rise, title reveal, staggered copy, visual scale and masked photograph reveal.
-- Pointer parallax, ambient hero drift, scan lines, progress bar and act curtain transitions.
-- Motion is subtle and fully bypassed under reduced-motion preferences.
+No claim is made that every possible browser or low-power device will be free of frame drops. The measured desktop/projector build meets the target profiles. The original brief mentioned a simultaneous `framer-motion` dependency; this repository used React 19 and GSAP only, so there was no duplicate animation library to remove.
+
+## 7. Export QA
+
+### PDF
+
+| Check | Result |
+| --- | --- |
+| Dynamic print deck built only on click | Pass |
+| Pages | 51 — cover + 50 slides, 50 instructor notes |
+| Page size | A4 landscape |
+| One slide per page | Pass |
+| Section label above title | Pass |
+| Instructor notes with dashed separator | Pass — 50 notes (one per slide) |
+| `document.title` filename | Pass; restored after print |
+| Deck removed after `afterprint` | Pass |
+| Persian text shaping/selectable text | Native browser print path |
+
+### PowerPoint
+
+| Check | Result |
+| --- | --- |
+| Lazy CDN load of `pptxgenjs@3.12.0` | Pass; not in initial bundle |
+| Download filename | `ارائه-فناوری-مسئولانه.pptx` |
+| Slide count | 50 |
+| Notes slides | 50, via `addNotes` |
+| Layout | 13.333 × 7.5 in (12191695 × 6858000 EMU) |
+| RTL | `rtl="1"` and right alignment present in slide XML |
+| Font | `Vazirmatn` typefaces present |
+| Button busy state / toast | Pass |
+| No data / CDN failure path | User-facing Persian error messages implemented |
 
 ## 8. GitHub Pages readiness
 
 | Check | Result |
 | --- | --- |
-| Vite `base: "./"` | Pass |
-| Built HTML asset references are relative | Pass |
-| Local production copy served at `/repo/` | Pass — HTTP 200 |
-| Photographs resolved under `/repo/` | Pass — 1300px image loaded from `/repo/images/...` |
-| Intro and hero background resolved under `/repo/` | Pass |
-| Navigation under subpath | Pass |
-| `IMAGE_CREDITS.md` served under `/repo/` | Pass — HTTP 200 |
-| Favicon under `/repo/` | Pass — HTTP 200 |
-| No 404s under subpath | Pass |
-| GitHub Actions Pages workflow | Present and YAML-valid |
+| `vite.config.ts` base | `./` |
+| Assets under `/repo/` | Pass |
+| Persian poster under `/repo/visuals/` | Pass — 900px image loaded |
+| Persian photo under `/repo/images/duo/` | Pass — 900px image loaded |
+| Language toggle under subpath | Pass |
+| `IMAGE_CREDITS.md` under `/repo/` | Pass |
+| No 404s under `/repo/` | Pass |
+| Actions workflow | `.github/workflows/deploy.yml` |
 
-The workflow is `.github/workflows/deploy.yml` and uses `actions/configure-pages`, `actions/upload-pages-artifact` and `actions/deploy-pages`.
+**Deployment status:** not pushed or deployed from this workspace. Live deployment can only be confirmed after the workflow runs in GitHub. The production build and repository-subpath behaviour were verified locally.
 
-**Deployment status:** not deployed to a live GitHub repository in this workspace because no remote repository is configured. Local production and repository-subpath behaviour have been verified. The project is ready to deploy by pushing to `main` and selecting **GitHub Actions** as the Pages source.
+## 9. Known limitations
 
-## 9. Fixes made during QA
+- Automated accessibility audits cannot replace manual screen-reader testing with disabled users.
+- The Persian visual posters are static images of the original SVG diagrams; they intentionally omit embedded English diagram labels, which are represented by the translated visual caption and accessible figure label.
+- The live GitHub Pages URL was not re-deployed or verified as the new build from this environment.
+- PowerPoint font substitution depends on the destination machine; the UI states this next to the export button.
+- Lighthouse and frame timings are from headless Chromium in this workspace. Results can vary by GPU, display refresh rate and browser.
 
-1. Replaced CSS multi-column reference scrolling with a scrollable CSS grid to stop horizontal overflow on slide 50.
-2. Added `tabIndex` and an accessible label to the reference list.
-3. Increased photo-credit text contrast from 3.66:1 to WCAG AA compliance.
-4. Fixed `Esc` so it closes overlays even when focus is inside the archive search input.
-5. Made mobile copy a single column and overrode the desktop points/note placement to prevent implicit second-column squeezing.
-6. Prevented the opening slide’s copy from overlapping the lecture index by retuning the display title size.
-7. Reduced the stagger translation to prevent transient text overlap during dense-slide reveals.
-8. Resolved GitHub Pages image paths by resolving photos against `document.baseURI`.
-9. Updated WebAIM 2024 figures to the February 2026 report.
-10. Added the Horizon IT Inquiry source and connected previously unused further-reading references.
-11. Prevented Space from both activating a focused button and advancing the slide; focused controls now use their native activation without double navigation.
-
-## 10. Known limitations
-
-- The presentation is a static site: there is no attendance tracking, saved progress or server-side personalisation.
-- Some photographs are illustrative and intentionally do not show the real individuals or organisations in the cases.
-- Automated accessibility checks cover representative slides and all overlays; automated tools cannot replace manual testing with disabled users or a screen-reader session.
-- The fullscreen API requires a user gesture, as required by browsers; the automated Chromium test used a click and verified entry and exit.
-- Live GitHub Pages deployment was not performed, as stated above.
-
-## Reproduction commands
+## 10. Reproduction
 
 ```bash
 npm ci
@@ -173,4 +206,4 @@ npm run preview
 npm run lint
 ```
 
-For the subpath check, copy `dist/` into a `repo/` directory served by any static server and open `/repo/`.
+Then verify `?lang=fa` and `?lang=en`, open the full-text dialog, run both exports, and serve `dist/` from a `repo/` subdirectory for the GitHub Pages path check.

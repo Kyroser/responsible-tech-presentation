@@ -1,0 +1,676 @@
+/* Persian typography and Arabic-script shaping */
+html[lang="fa"] body {
+  font-family: "Vazirmatn", var(--font-sans);
+  line-height: 1.9;
+}
+
+html[lang="fa"] .app {
+  font-family: "Vazirmatn", var(--font-sans);
+}
+
+html[lang="fa"] .slide__title {
+  max-width: 22ch;
+  font-family: "Vazirmatn", var(--font-sans);
+  font-size: clamp(2.35rem, 3.6vw, 4.6rem);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: 0;
+}
+
+html[lang="fa"] .slide__title-accent {
+  display: inline;
+  margin: 0;
+  color: var(--accent);
+  font-family: "Vazirmatn", var(--font-sans);
+  font-size: 1em;
+  font-style: normal;
+  font-weight: 800;
+  letter-spacing: 0;
+  line-height: 1.2;
+}
+
+html[lang="fa"] .slide__thesis {
+  max-width: 52ch;
+  font-family: "Vazirmatn", var(--font-sans);
+  font-size: clamp(1.25rem, 1.55vw, 1.75rem);
+  font-style: normal;
+  font-weight: 500;
+  line-height: 1.9;
+}
+
+html[lang="fa"] .slide__body {
+  font-family: "Vazirmatn", var(--font-sans);
+  font-size: clamp(1.05rem, 1.15vw, 1.2rem);
+  line-height: 1.9;
+}
+
+html[lang="fa"] .point__term,
+html[lang="fa"] .sources__label,
+html[lang="fa"] .slide__act,
+html[lang="fa"] .slide__figcode,
+html[lang="fa"] .slide__counter {
+  font-family: "Vazirmatn", var(--font-sans);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+html[lang="fa"] .visual__label,
+html[lang="fa"] .visual__meta,
+html[lang="fa"] .visual__credit,
+html[lang="fa"] .topbar,
+html[lang="fa"] .dock,
+html[lang="fa"] .overlay {
+  font-family: "Vazirmatn", var(--font-sans);
+  letter-spacing: 0;
+}
+
+html[lang="fa"] .eyebrow,
+html[lang="fa"] .overline {
+  font-family: "Vazirmatn", var(--font-sans);
+  letter-spacing: 0.04em;
+  text-transform: none;
+}
+
+/* The condensed Persian layer: title, thesis and at most three points */
+.app[data-condensed="true"] .slide__copy {
+  grid-template-columns: 1fr;
+  align-content: center;
+  row-gap: 0;
+}
+
+.app[data-condensed="true"] .slide__title {
+  max-width: 24ch;
+}
+
+.app[data-condensed="true"] .slide__thesis {
+  max-width: 58ch;
+  margin-top: 16px;
+}
+
+.app[data-condensed="true"] .points,
+.app[data-condensed="true"] .slide--opening .points {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.app[data-condensed="true"] .point {
+  padding-inline-start: 16px;
+  border-inline-start: 2px solid color-mix(in srgb, var(--accent) 62%, transparent);
+  gap: 6px;
+}
+
+.app[data-condensed="true"] .point__term {
+  color: var(--accent);
+  font-family: "Vazirmatn", var(--font-sans);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1.7;
+  text-transform: none;
+}
+
+.app[data-condensed="true"] .point__text {
+  color: var(--bone-dim);
+  font-family: "Vazirmatn", var(--font-sans);
+  font-size: clamp(20px, 1.5vw, 24px);
+  line-height: 1.9;
+}
+
+.app[data-condensed="true"] .slide__main {
+  grid-template-columns: minmax(0, 1.3fr) minmax(300px, 0.7fr);
+  gap: clamp(24px, 3.2vw, 48px);
+}
+
+.app[data-condensed="true"] .slide--opening .slide__main,
+.app[data-condensed="true"] .slide--closing .slide__main {
+  grid-template-columns: minmax(0, 1.3fr) minmax(300px, 0.7fr);
+}
+
+.app[data-condensed="true"] .slide--opening .slide__title {
+  max-width: 20ch;
+  font-size: clamp(2.4rem, 3.5vw, 3.8rem);
+  letter-spacing: 0;
+  line-height: 1.2;
+}
+
+.app[data-condensed="true"] .slide--opening .slide__thesis {
+  max-width: 48ch;
+  margin-top: 12px;
+  font-size: clamp(1.25rem, 1.5vw, 1.6rem);
+  line-height: 1.8;
+}
+
+.app[data-condensed="true"] .slide--opening .points {
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 12px;
+}
+
+.app[data-condensed="true"] .slide--opening .read-more {
+  margin-top: 12px;
+}
+
+.app[data-condensed="true"] .read-more {
+  display: inline-flex;
+}
+
+.read-more {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: max-content;
+  min-height: 44px;
+  margin-top: 16px;
+  padding: 8px 16px;
+  border: 1px solid var(--line-strong);
+  color: var(--bone-dim);
+  font-family: "Vazirmatn", var(--font-sans);
+  font-size: 14px;
+  line-height: 1.7;
+  transition: color 0.2s var(--ease), border-color 0.2s var(--ease), background 0.2s var(--ease);
+}
+
+.read-more:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--bone);
+}
+
+.read-more > span:last-child {
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 18px;
+}
+
+/* Accessible full-text dialog */
+.more-dialog {
+  width: min(780px, 94vw);
+  max-height: 88dvh;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--bone);
+}
+
+.more-dialog::backdrop {
+  background: rgba(4, 4, 4, 0.92);
+}
+
+.more-dialog__panel {
+  display: flex;
+  flex-direction: column;
+  max-height: 88dvh;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  background: #0d0d0e;
+  box-shadow: var(--shadow);
+}
+
+.more-dialog__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  flex: 0 0 auto;
+  padding: 24px 24px 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.more-dialog__header h2 {
+  margin-top: 4px;
+  font-family: "Vazirmatn", var(--font-sans);
+  font-size: clamp(1.6rem, 2.2vw, 2.2rem);
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.more-dialog__body {
+  overflow-y: auto;
+  padding: 24px;
+  color: var(--bone-dim);
+  font-family: "Vazirmatn", var(--font-sans);
+  font-size: 20px;
+  line-height: 1.95;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+
+.more-dialog__body > p + p {
+  margin-top: 16px;
+}
+
+.more-block {
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.more-block > span {
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+}
+
+.more-block h3 {
+  margin: 6px 0;
+  color: var(--bone);
+  font-size: 1.15em;
+  font-weight: 800;
+  line-height: 1.6;
+}
+
+.more-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.more-metrics > div {
+  padding: 12px;
+  border: 1px solid var(--line);
+}
+
+.more-metrics strong,
+.more-metrics span,
+.more-metrics small {
+  display: block;
+}
+
+.more-metrics strong {
+  color: var(--accent);
+  font-size: 1.6em;
+  line-height: 1.4;
+}
+
+.more-metrics span {
+  color: var(--bone);
+  font-size: 0.9em;
+}
+
+.more-metrics small {
+  margin-top: 4px;
+  color: var(--faint, var(--bone-faint));
+  font-size: 0.72em;
+}
+
+.more-quote {
+  margin-top: 24px;
+  padding-inline-start: 16px;
+  border-inline-start: 2px solid var(--accent);
+}
+
+.more-quote p {
+  color: var(--bone);
+  font-size: 1.15em;
+  line-height: 1.85;
+}
+
+.more-quote cite {
+  display: block;
+  margin-top: 8px;
+  color: var(--bone-faint);
+  font-family: var(--font-mono);
+  font-size: 0.7em;
+  font-style: normal;
+}
+
+.more-question {
+  margin-top: 24px;
+  color: var(--accent);
+  font-weight: 500;
+}
+
+/* Language switch */
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 32px;
+  padding: 0 8px;
+  border: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.08em;
+}
+
+.lang-switch button {
+  min-width: 24px;
+  min-height: 24px;
+  color: var(--bone-faint);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 500;
+}
+
+.lang-switch button:hover,
+.lang-switch button.is-active {
+  color: var(--accent);
+}
+
+.lang-switch button.is-active {
+  background: var(--accent-soft);
+}
+
+.lang-switch > span {
+  color: var(--line-strong);
+}
+
+/* Light mode: only the seven ambient loops are enabled when explicitly requested */
+.app[data-effects="light"] .spin-slow,
+.app[data-effects="light"] .spin-reverse,
+.app[data-effects="light"] .float,
+.app[data-effects="light"] .pulse-soft,
+.app[data-effects="light"] .visual__scan,
+.app[data-effects="light"] .stage__hero,
+.app[data-effects="light"] .stage__light {
+  animation: none !important;
+}
+
+.app[data-effects="light"] .stage__light {
+  filter: none !important;
+}
+
+.app[data-effects="light"] .visual__scan {
+  display: none;
+}
+
+.app[data-effects="light"] .visual__photo img {
+  will-change: auto;
+}
+
+.effect-switch {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  width: 100%;
+  margin: 16px 0;
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  color: var(--bone-dim);
+  text-align: start;
+}
+
+.effect-switch span {
+  color: var(--bone);
+  font-family: "Vazirmatn", var(--font-sans);
+  font-size: 15px;
+}
+
+.effect-switch small {
+  color: var(--bone-faint);
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.effect-switch.is-on {
+  border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+  background: var(--accent-soft);
+}
+
+/* RTL mirroring for navigation and abstract visuals, while keeping labels readable */
+.app[dir="rtl"] .nav-button svg,
+.app[dir="rtl"] .overview__card-arrow {
+  transform: scaleX(-1);
+}
+
+.app[dir="rtl"] .overview__card-arrow {
+  transform: scaleX(-1) translateX(4px);
+}
+
+.app[dir="rtl"] .viz-svg {
+  transform: scaleX(-1);
+}
+
+.app[dir="rtl"] .viz-svg text {
+  transform: scaleX(-1);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.app[dir="rtl"] .stage__rail,
+.app[dir="rtl"] .stage__ghost {
+  display: none;
+}
+
+.app[dir="rtl"] .topbar__act {
+  margin-inline-start: 0;
+}
+
+.app[dir="rtl"] .brand {
+  text-align: start;
+}
+
+.app[dir="rtl"] .reference-row__index {
+  text-align: start;
+}
+
+@media (min-width: 1101px) and (max-height: 820px) {
+  .app[data-condensed="true"] .points {
+    gap: 8px;
+    margin-top: 10px;
+    padding-top: 10px;
+  }
+
+  .app[data-condensed="true"] .read-more {
+    margin-top: 10px;
+  }
+
+  .app[data-condensed="true"] .slide__title {
+    font-size: clamp(2.2rem, 3.3vw, 2.9rem);
+  }
+
+  .app[data-condensed="true"] .slide__thesis {
+    font-size: 20px;
+    line-height: 1.85;
+  }
+
+  .app[data-condensed="true"] .point__text {
+    font-size: 22px;
+    line-height: 1.85;
+  }
+}
+
+@media (max-width: 1100px) and (min-width: 901px) {
+  .app[data-condensed="true"] .slide__title {
+    font-size: clamp(2.1rem, 3.3vw, 2.8rem);
+  }
+
+  .app[data-condensed="true"] .slide__thesis {
+    font-size: 19px;
+    line-height: 1.85;
+  }
+
+  .app[data-condensed="true"] .point__text {
+    font-size: 19px;
+    line-height: 1.85;
+  }
+
+  .app[data-condensed="true"] .points {
+    gap: 8px;
+    margin-top: 12px;
+    padding-top: 12px;
+  }
+
+  .app[data-condensed="true"] .read-more {
+    min-height: 40px;
+    margin-top: 12px;
+  }
+}
+
+@media (max-width: 900px) {
+  html[lang="fa"] .slide__title,
+  .app[data-condensed="true"] .slide__title {
+    font-size: clamp(2.2rem, 8vw, 3.4rem);
+  }
+
+  html[lang="fa"] .slide__thesis,
+  .app[data-condensed="true"] .slide__thesis {
+    font-size: clamp(1.2rem, 4.8vw, 1.55rem);
+  }
+
+  .app[data-condensed="true"] .point__text {
+    font-size: clamp(18px, 4.8vw, 22px);
+    line-height: 1.9;
+  }
+
+  .app[data-condensed="true"] .slide__main,
+  .app[data-condensed="true"] .slide--opening .slide__main,
+  .app[data-condensed="true"] .slide--closing .slide__main {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .app[data-condensed="true"] .slide--opening .points {
+    display: grid;
+  }
+
+  .more-dialog {
+    width: 100vw;
+    max-height: 100dvh;
+    height: 100dvh;
+  }
+
+  .more-dialog__panel {
+    max-height: 100dvh;
+    height: 100dvh;
+    border: 0;
+  }
+
+  .more-dialog__body {
+    font-size: 18px;
+    padding: 16px 18px 32px;
+  }
+
+  .more-metrics {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Small-screen chrome */
+@media (min-width: 1101px) and (max-height: 820px) {
+  .app[data-condensed="true"] .points {
+    gap: 8px;
+    margin-top: 10px;
+    padding-top: 10px;
+  }
+
+  .app[data-condensed="true"] .read-more {
+    margin-top: 10px;
+  }
+
+  .app[data-condensed="true"] .slide__title {
+    font-size: clamp(2.2rem, 3.3vw, 2.9rem);
+  }
+
+  .app[data-condensed="true"] .slide__thesis {
+    font-size: 20px;
+    line-height: 1.85;
+  }
+
+  .app[data-condensed="true"] .point__text {
+    font-size: 22px;
+    line-height: 1.85;
+  }
+}
+
+@media (max-width: 1100px) and (min-width: 901px) {
+  .app[data-condensed="true"] .slide__title {
+    font-size: clamp(2.1rem, 3.3vw, 2.8rem);
+  }
+
+  .app[data-condensed="true"] .slide__thesis {
+    font-size: 19px;
+    line-height: 1.85;
+  }
+
+  .app[data-condensed="true"] .point__text {
+    font-size: 19px;
+    line-height: 1.85;
+  }
+
+  .app[data-condensed="true"] .points {
+    gap: 8px;
+    margin-top: 12px;
+    padding-top: 12px;
+  }
+
+  .app[data-condensed="true"] .read-more {
+    min-height: 40px;
+    margin-top: 12px;
+  }
+}
+
+@media (max-width: 900px) {
+  .lang-switch {
+    min-height: 30px;
+    padding: 0 5px;
+  }
+
+  .lang-switch button {
+    min-width: 21px;
+    min-height: 22px;
+    font-size: 8px;
+  }
+}
+
+@media (max-width: 520px) {
+  .topbar__act {
+    display: none;
+  }
+
+  .topbar__tools {
+    margin-inline-start: auto;
+  }
+
+  .lang-switch {
+    margin-inline-end: 2px;
+  }
+}
+
+/* Persian uses pre-rendered, mirrored diagram posters to keep slide changes light. */
+.viz-poster {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.app[dir="rtl"] .viz-poster {
+  transform: scaleX(-1);
+}
+
+.app[data-condensed="true"] .visual__photo img {
+  filter: none;
+  opacity: 0.82;
+}
+
+.app[data-condensed="true"] .visual__photo::after {
+  background:
+    radial-gradient(circle at 52% 43%, transparent 0%, rgba(7, 7, 7, 0.5) 44%, rgba(7, 7, 7, 0.92) 100%),
+    linear-gradient(180deg, rgba(7, 7, 7, 0.68), transparent 28%, transparent 64%, rgba(7, 7, 7, 0.86));
+}
+
+/* Isolate the visual layer from text reflow and reduce paint work. */
+.visual-wrap,
+.visual,
+.visual__frame {
+  contain: layout paint;
+}
+
+
+/* Reference rows below the fold are laid out only when needed. */
+.reference-row {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 88px;
+}

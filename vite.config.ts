@@ -9,5 +9,6 @@ export default defineConfig({
   build: {
     target: "es2020",
     assetsInlineLimit: 4096,
+    chunkSizeWarningLimit: 620,
   },
 });

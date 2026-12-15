@@ -96,7 +96,7 @@ i {
 .skip-link {
   position: fixed;
   top: 10px;
-  left: 10px;
+  inset-inline-start: 10px;
   z-index: 200;
   transform: translateY(-160%);
   padding: 10px 14px;

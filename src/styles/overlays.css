@@ -10,8 +10,7 @@
 .overlay__scrim {
   position: absolute;
   inset: 0;
-  background: rgba(4, 4, 4, 0.82);
-  backdrop-filter: blur(10px);
+  background: rgba(4, 4, 4, 0.94);
   animation: fade-in 0.25s var(--ease) both;
 }
 
@@ -192,7 +191,7 @@
   padding: 11px 12px 10px;
   border: 1px solid var(--line);
   background: rgba(240, 231, 215, 0.018);
-  text-align: left;
+  text-align: start;
   transition: border-color 0.25s var(--ease), background 0.25s var(--ease), transform 0.25s var(--ease);
 }
 
@@ -211,7 +210,7 @@
   content: "";
   position: absolute;
   top: 9px;
-  right: 9px;
+  inset-inline-end: 9px;
   width: 5px;
   height: 5px;
   border-radius: 50%;
@@ -249,7 +248,7 @@
 
 .overview__card-arrow {
   position: absolute;
-  right: 9px;
+  inset-inline-end: 9px;
   bottom: 9px;
   color: var(--act);
   opacity: 0;
@@ -443,7 +442,7 @@
 }
 
 .reference-detail__meta span {
-  margin-right: 4px;
+  margin-inline-end: 4px;
   color: var(--bone-faint);
   font-family: var(--font-mono);
   font-size: 8px;
@@ -506,7 +505,7 @@
 .shortcut span {
   color: var(--bone-dim);
   font-size: 12px;
-  text-align: right;
+  text-align: end;
 }
 
 .help-note {

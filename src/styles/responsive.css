@@ -175,7 +175,7 @@
   .panel,
   .step,
   .metric {
-    padding-left: 12px;
+    padding-inline-start: 12px;
   }
 
   .metric {
@@ -230,7 +230,7 @@
   .references-list {
     grid-template-columns: 1fr;
     max-height: 460px;
-    padding-right: 4px;
+    padding-inline-end: 4px;
     mask-image: linear-gradient(180deg, transparent 0, black 12px, black calc(100% - 12px), transparent 100%);
   }
 
@@ -255,11 +255,11 @@
   }
 
   .topbar__act {
-    margin-left: auto;
+    margin-inline-start: auto;
   }
 
   .topbar__tools {
-    margin-left: auto;
+    margin-inline-start: auto;
   }
 
   .icon-button {
@@ -382,13 +382,13 @@
 
   .help-note,
   .help-footer {
-    margin-left: 18px;
-    margin-right: 18px;
+    margin-inline-start: 18px;
+    margin-inline-end: 18px;
   }
 
   .help-footer {
-    padding-left: 0;
-    padding-right: 0;
+    padding-inline-start: 0;
+    padding-inline-end: 0;
   }
 
   .reference-detail {
@@ -418,8 +418,8 @@
 
 @media (max-width: 520px) {
   .stage {
-    padding-left: 16px;
-    padding-right: 16px;
+    padding-inline-start: 16px;
+    padding-inline-end: 16px;
   }
 
   .slide__title,
