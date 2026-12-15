@@ -1,168 +1,74 @@
-# اخلاق در طراحی نرم‌افزار و فناوری مسئولانه
+# Ethics in Software Design & Responsible Technology
 
-ارائهٔ دانشگاهی ۵۰ اسلایدی در هفت پرده، برای یک سخنرانی ۶۰ دقیقه‌ای. این پروژه یک وب‌سایت تعاملی و سینمایی است، نه پاورپوینت تبدیل‌شده به وب. نسخهٔ فارسی، نسخهٔ فشرده و کم‌مصرف ارائه است و نسخهٔ انگلیسی محتوای کامل و قبلی را بدون تغییر نگه می‌دارد.
+A 50-slide academic presentation delivered as a cinematic, interactive website rather than a conventional slide deck. It ships in two editions: the complete English presentation, and a condensed Persian edition with full RTL support and full explanatory text kept in an accessible “More explanation” dialog. Both editions can be exported from the site as a print-ready PDF or an editable PowerPoint file.
 
-- نسخهٔ منتشرشده: <https://kyroser.github.io/responsible-tech-presentation/>
-- مخزن: <https://github.com/kyroser/responsible-tech-presentation>
-- نسخهٔ انگلیسی راهنما: [`README.en.md`](README.en.md)
-- گزارش کیفیت: [`QA.md`](QA.md)
-- گزارش Lighthouse: [`reports/`](reports/)
+- **Live site:** <https://kyroser.github.io/responsible-tech-presentation/>
+- **Repository:** <https://github.com/kyroser/responsible-tech-presentation>
+- **Quality report:** [`QA.md`](QA.md)
+- **Image credits and licences:** [`public/IMAGE_CREDITS.md`](public/IMAGE_CREDITS.md)
 
-## شروع سریع
+The presentation covers 50 slides in 7 sections, from the foundations of ethical design to privacy, algorithmic fairness, accessibility, responsible engineering, emerging AI risks and professional responsibility. The 86-source bibliography is shared by both editions and remains unchanged.
 
-نیازمندی: Node.js 22 یا جدیدتر و npm.
+## Features
+
+- **Bilingual switching:** `?lang=fa` / `?lang=en` plus `localStorage`; the FA / EN switch stays visible in the header and the active language is highlighted.
+- **Full RTL Persian edition:** `lang="fa"`, `dir="rtl"`, mirrored navigation and entry direction, Persian numerals, Vazirmatn (self-hosted, weights 400/500/800), 1.9 line-height and RTL-aware SVG posters.
+- **Condensed Persian slides:** each Persian content slide shows a title, thesis and at most three key points, capped at 90 words. The complete body remains available in the “توضیح بیشتر” dialog, closed by default.
+- **Light mode by default:** ambient CSS loops, backdrop blur and parallax are off unless the user enables full effects. GSAP is loaded lazily only in that optional mode.
+- **PDF export:** built from a temporary print-only deck with no third-party library. Cover page, one landscape A4 page per slide, section labels and instructor notes.
+- **PPTX export:** generated on demand with `pptxgenjs@3.12.0` from a CDN. The custom 16:9 layout is 13.333 × 7.5 inches, with RTL text, right alignment and speaker notes.
+- **Performance:** only the current slide is mounted; the English content pack, SVG library, overlays, exports and GSAP are split into dynamic chunks; slide updates use React transitions; Persian diagrams are pre-rendered WebP posters.
+- **Accessible by design:** semantic landmarks, keyboard navigation, focus trapping, reduced-motion support, visible focus states, alt text, AA contrast and no analytics or tracking.
+- **Static hosting:** no backend, no paid API and no runtime third-party requests.
+
+## Quick start
+
+Requires Node.js 22 or newer and npm.
 
 ```bash
 npm install
 npm run dev
 ```
 
-ساخت و بازبینی نسخهٔ تولیدی:
+Build and inspect the production output:
 
 ```bash
 npm run build
 npm run preview
 ```
 
-| فرمان | کار |
+| Command | Purpose |
 | --- | --- |
-| `npm run dev` | اجرای محیط توسعهٔ Vite |
-| `npm run build` | بررسی TypeScript و ساخت خروجی ایستا در `dist/` |
-| `npm run preview` | سرو نسخهٔ تولیدی |
-| `npm run lint` | اجرای Oxlint |
+| `npm run dev` | Start the Vite development server with hot module replacement |
+| `npm run build` | Type-check with TypeScript and build the static site into `dist/` |
+| `npm run preview` | Serve the production build locally |
+| `npm run lint` | Run Oxlint over the source |
 
-## کنترل ارائه
+## Presentation controls
 
-| ورودی | کنش |
+| Input | Action |
 | --- | --- |
-| `→` / `Space` / `PageDown` | اسلاید بعدی. در حالت فارسی، جهت‌ها آینه می‌شوند و `←` بعدی است |
-| `←` / `PageUp` | اسلاید قبلی |
-| `Home` / `End` | نخستین / آخرین اسلاید |
-| `O` | فهرست ۵۰ اسلاید |
-| `F` | تمام‌صفحه |
-| `?` | راهنمای صفحه‌کلید و دسترس‌پذیری |
-| `Esc` | بستن پنجره یا خروج از تمام‌صفحه |
-| کشیدن انگشت | جابه‌جایی میان اسلایدها روی موبایل |
+| `→`, `Space`, `PageDown` | Next slide (English) |
+| `←`, `PageUp` | Previous slide (English) |
+| `←` | Next slide in Persian RTL |
+| `→` | Previous slide in Persian RTL |
+| `Home` / `End` | First / last slide |
+| `O` | Open the slide index |
+| `F` | Toggle fullscreen |
+| `?` | Open keyboard and accessibility help |
+| `Esc` | Close an overlay, close the full-text dialog or exit fullscreen |
+| Swipe left / right | Move between slides on touch devices; direction reverses in RTL |
 
-زبان از راه `?lang=fa` و `?lang=en` و همچنین `localStorage` نگه داشته می‌شود. کلید **FA / EN** همیشه در سربرگ دیده می‌شود و زبان فعال برجسته است. پیش‌فرض فارسی است.
+Mouse and trackpad users can use the fixed dock, the slide index, the reference chips and wheel navigation. In Persian, navigation arrows and slide entry animate in the opposite direction. The “Light mode” switch lives in the help panel (`?`) and is on by default.
 
-## معماری دوزبانه
+## Exporting
 
-```text
-src/
-  content/
-    en.js                 نسخهٔ انگلیسی؛ محتوای اسلایدها بدون تغییر
-    fa.js                 لایهٔ فارسی، پرده‌ها و متن رابط
-    fa-slides-01-10.js    ترجمهٔ اسلایدهای ۱ تا ۱۰
-    fa-slides-11-20.js    ترجمهٔ اسلایدهای ۱۱ تا ۲۰
-    fa-slides-21-30.js    ترجمهٔ اسلایدهای ۲۱ تا ۳۰
-    fa-slides-31-40.js    ترجمهٔ اسلایدهای ۳۱ تا ۴۰
-    fa-slides-41-50.js    ترجمهٔ اسلایدهای ۴۱ تا ۵۰
-    glossary.js           واژه‌نامهٔ ثابت اصطلاحات
-    format.js             ارقام فارسی، جداکنندهٔ اعشار و درصد
-    languageContext.ts    Context و hook زبان
-    LanguageContext.tsx   Provider زبان و همگام‌سازی URL / localStorage
-  components/
-    Presentation.tsx      وضعیت ارائه، ناوبری، حالت سبک و انتقال‌ها
-    SlideView.tsx         چیدمان اسلاید، نسخهٔ فشردهٔ فارسی و «توضیح بیشتر»
-    Visuals.tsx           ۵۰ ویژوال اصلی SVG برای نسخهٔ انگلیسی
-    Chrome.tsx            سربرگ، داک، پیشرفت و پرده
-    Overlays.tsx          فهرست، آرشیو، منبع و راهنما
-    OverlayHost.tsx       بارگذاری تنبل لایه‌های واسط
-    ExportBar.tsx         خروجی PDF و پاورپوینت
-  export/
-    presentationData.js   قرارداد window.__PRESENTATION__
-    print.js              شاخهٔ چاپ و PDF بدون کتابخانه
-    pptx.js               خروجی پاورپوینت با بارگیری تنبل از CDN
-  data/
-    references.ts         ۸۶ منبع مشترک، بدون تغییر در هر دو زبان
-    photos.ts             عکس‌های محلی، متن جایگزین و مجوز
-  styles/
-    i18n.css              RTL، فونت فارسی، حالت سبک و چیدمان فشرده
-    export.css            نوار خروجی و توست
-    print.css             صفحهٔ A4 افقی و چاپ
-```
+Both buttons sit in a fixed bottom bar, hidden when printing and repositioned above the dock on small screens.
 
-### محدودیت مهم دربارهٔ سورس فعلی
+- **PDF:** opens the browser print dialog from a generated print-only branch. Choose “Save as PDF”. Text remains selectable, including Persian text. The file is a cover plus 50 landscape A4 pages, with an instructor note under every slide.
+- **PowerPoint:** creates `ارائه-فناوری-مسئولانه.pptx` in Persian or `responsible-technology-presentation.pptx` in English. The library is injected from a CDN only on first click. PowerPoint substitutes a font if Vazirmatn is not installed on the destination computer.
 
-در سورس این مخزن، نسخهٔ React **۱۹** و تنها **GSAP** به کار رفته است؛ `framer-motion` در وابستگی‌ها یا کد وجود نداشت. بنابراین حذف کتابخانهٔ تکراری معنایی نداشت. به‌جای آن:
-
-- GSAP از باندل اولیه خارج و فقط در «حالت سینمایی» به‌صورت `import()` پویا بارگیری می‌شود.
-- در «حالت سبک» پیش‌فرض، ورود اسلاید با CSS/WAAPI انجام می‌شود و هیچ درخواستی برای GSAP ثبت نمی‌شود.
-- انیمیشن‌های پیوستهٔ محیطی خاموش‌اند و فقط با خاموش‌کردن حالت سبک فعال می‌شوند.
-
-متن انگلیسی اسلایدها، ترتیب ۵۰ اسلاید و شماره‌گذاری منابع تغییر نکرده است.
-
-## سیاست کاهش محتوای فارسی
-
-در حالت فارسی هر اسلاید فقط سه عنصر اصلی دارد:
-
-1. عنوان
-2. تز
-3. حداکثر سه نکتهٔ کلیدی
-
-سقف سخت **۹۰ واژه** برای مجموع این سه عنصر رعایت شده است؛ بیشترین مقدار اندازه‌گیری‌شده ۷۹ واژه است. پاراگراف‌های کامل بدنه حذف نشده‌اند و در دکمهٔ **«توضیح بیشتر»** به‌صورت یک پنجرهٔ دسترس‌پذیر (`dialog` بومی) نمایش داده می‌شوند. این پنجره به‌طور پیش‌فرض بسته است و فقط هنگام بازشدن محتوای کامل را می‌سازد.
-
-- متریک‌ها و پرونده‌ها در همان سه نکته خلاصه شده‌اند.
-- اسلاید ۵۰ و آرشیو ۸۶ منبعی در هر دو زبان در دسترس‌اند؛ مدخل‌های APA به انگلیسی می‌مانند تا ارجاع‌دهی و جست‌وجو تغییر نکند.
-- اصطلاحات با [`src/content/glossary.js`](src/content/glossary.js) یکدست شده‌اند.
-
-## راست‌به‌چپ، فونت و دسترس‌پذیری
-
-- با انتخاب فارسی، `document.documentElement.lang = "fa"` و `dir = "rtl"` می‌شود.
-- بیشتر فاصله‌ها، حاشیه‌ها و مرزها با ویژگی‌های منطقی CSS نوشته شده‌اند.
-- فلش‌های ناوبری، جهت ورود اسلاید و کلیدهای جهت در RTL آینه می‌شوند.
-- ارقام متن فارسی به ۰–۹، اعشار با `٫` و درصد با `٪` نمایش داده می‌شوند. آرشیو APA و شناسه‌های فنی از این تبدیل مستثنا هستند.
-- فونت **وزیرمتن** با وزن‌های ۴۰۰، ۵۰۰ و ۸۰۰ به‌صورت self-hosted از `@fontsource/vazirmatn` بارگیری می‌شود؛ `font-display: swap` فعال است و ارتفاع خط متن فارسی ۱٫۹ است.
-- در پردهٔ پروژکتور، متن نکات فارسی حداقل ۲۴ پیکسل است.
-- عنوان هر اسلاید با `aria-live` اعلام می‌شود؛ SVGهای تزئینی `aria-hidden` هستند؛ عکس‌ها متن جایگزین دارند؛ پنجرهٔ «توضیح بیشتر» دام تمرکز بومی دارد.
-- `prefers-reduced-motion` همهٔ حرکت‌ها را متوقف می‌کند. ابزار تحلیلی، ردیاب یا درخواست بیرونی وجود ندارد.
-
-## کارایی
-
-- فقط اسلاید جاری mount می‌شود؛ اسلایدهای دیگر unmount می‌شوند.
-- فهرست، آرشیو، راهنما، منطق خروجی و کتاب‌خانهٔ SVG انگلیسی با `import()` پویا به قطعه‌های جداگانه شکسته شده‌اند.
-- GSAP و کتاب‌خانهٔ SVG انگلیسی در حالت سبک/فارسی بارگیری نمی‌شوند؛ ورود اسلاید با WAAPI/CSS و فقط `transform`/`opacity` است.
-- هفت انیمیشن پیوستهٔ محیطی (چرخش‌های مدار، شناوری، نبض، اسکن، نور محیطی و حرکت قهرمان) با کلید «حالت سبک» کنترل می‌شوند و پیش‌فرض خاموش‌اند.
-- `backdrop-filter` حذف شده و پس‌زمینه‌های مات جای آن را گرفته‌اند؛ `filter: blur` فقط در حالت سینمایی اختیاری فعال می‌شود.
-- عکس‌های فارسی از نسخهٔ از پیش رندرشدهٔ تیره/خاکستری استفاده می‌کنند و فیلتر زمان‌اجرا ندارند.
-- ۴۹ ویژوال SVG فارسی به‌صورت پوستر WebP از پیش رندر شده‌اند تا mount صدها گرهٔ SVG در هر تعویض حذف شود؛ پوسترها در RTL آینه می‌شوند.
-- تغییر اسلاید با `startTransition` انجام می‌شود تا کار React قابل‌تقسیم و بدون long task باشد.
-- لایهٔ بصری با `contain: layout paint` از بازچینش متن جدا شده است.
-- تصاویر اسلاید بعدی در پس‌زمینه preload و decode می‌شوند.
-
-### Lighthouse Desktop
-
-| نسخه | Performance | Accessibility | Best Practices | SEO | TBT | CLS |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| قبل — انگلیسی | ۹۷ | ۱۰۰ | ۱۰۰ | ۹۲ | ۸۰ms | ۰٫۰۲ |
-| بعد — فارسی پیش‌فرض | **۹۸** | **۱۰۰** | ۱۰۰ | ۹۱ | **۱۰ms** | **۰٫۰۰۱** |
-| بعد — انگلیسی | **۹۹** | **۱۰۰** | ۱۰۰ | ۹۲ | **۰ms** | ۰٫۰۱۲ |
-
-گزارش‌های کامل JSON و HTML در [`reports/`](reports/) هستند. در سنجش ۵۰ تعویض اسلاید، میانگین فاصلهٔ فریم ۱۶٫۶ms و صدک ۹۵ برابر ۱۶٫۸ms بود؛ در آخرین اجرا هیچ long task بالای ۵۰ms در طول پیمایش ثبت نشد.
-
-## خروجی PDF و پاورپوینت
-
-نوار خروجی در پایین صفحه ثابت است و با `inset-inline-start` جای‌گذاری می‌شود؛ در چاپ پنهان است و روی موبایل بالای داک قرار می‌گیرد.
-
-### PDF
-
-- بدون کتابخانه.
-- یک شاخهٔ چاپ موقت از همان داده ساخته می‌شود: جلد + ۵۰ صفحهٔ A4 افقی، هر اسلاید یک صفحه، نام بخش بالای عنوان و یادداشت مدرس با جداکنندهٔ خط‌چین.
-- متن انتخاب‌پذیر و شکل‌دهی فارسی در چاپ حفظ می‌شود.
-- `document.title` موقتاً نام فایل می‌شود و پس از `afterprint` بازمی‌گردد.
-
-### پاورپوینت
-
-- `pptxgenjs@3.12.0` فقط با نخستین کلیک و با تزریق پویای `<script>` از jsDelivr (و در صورت خطا unpkg) بارگیری می‌شود؛ به باندل اولیه اضافه نشده است.
-- چیدمان ۱۶:۹ سفارشی با `defineLayout` و ابعاد **۱۳٫۳۳۳ × ۷٫۵ اینچ** تعریف می‌شود؛ از مقدار پیش‌فرض ۱۰ × ۵٫۶۲۵ اینچ استفاده نمی‌شود.
-- فونت `Vazirmatn`، `rtlMode: true` و `align: "right"` در متن اصلی و در options هر آیتم فهرست تکرار می‌شود.
-- یادداشت مدرس با `addNotes` ذخیره می‌شود.
-- نام فایل فارسی: `ارائه-فناوری-مسئولانه.pptx`.
-- اگر وزیرمتن روی رایانهٔ مقصد نصب نباشد، پاورپوینت فونت جایگزین می‌کند؛ این نکته کنار دکمه ذکر شده است.
-- هنگام ساخت، دکمه غیرفعال و متن «در حال ساخت فایل…» می‌شود؛ نتیجه یا خطا با توست کوتاه اعلام می‌شود.
-
-### قرارداد داده
+The presentation exposes the same plain-text contract to both exporters:
 
 ```js
 window.__PRESENTATION__ = {
@@ -172,21 +78,77 @@ window.__PRESENTATION__ = {
 };
 ```
 
-داده فقط متن ساده است و برای هر دو زبان در دسترس قرار می‌گیرد.
+## Project structure
 
-## انتشار در GitHub Pages
+```text
+src/
+  components/
+    Presentation.tsx      Current slide state, navigation, language direction and entry motion
+    SlideView.tsx         English full layout, Persian condensed layout and full-text dialog
+    Chrome.tsx            Header, language switch, dock, progress and section curtain
+    Overlays.tsx          Slide index, source library, reference modal and help
+    OverlayHost.tsx       Lazy boundary for overlay modules
+    ExportBar.tsx         PDF and PowerPoint buttons, busy states and toasts
+    Visuals.tsx           Original SVG language for the English edition
+  content/
+    en.js                 English content adapter and UI copy
+    fa.js                 Persian content adapter, UI copy and section metadata
+    fa-slides-01-10.js    Persian translations, slides 1–10
+    fa-slides-11-20.js    Persian translations, slides 11–20
+    fa-slides-21-30.js    Persian translations, slides 21–30
+    fa-slides-31-40.js    Persian translations, slides 31–40
+    fa-slides-41-50.js    Persian translations, slides 41–50
+    glossary.js           Fixed English → Persian terminology
+    format.js             Persian digits, decimal and percent formatting
+    languageContext.ts    Language context and hook
+    LanguageContext.tsx   Language provider, URL and localStorage persistence
+  data/
+    slides/               Original English slide definitions
+    acts.ts               Seven section identities and accents
+    references.ts         86 shared references
+    photos.ts             Local photographs, alt text and credits
+  export/
+    presentationData.js   window.__PRESENTATION__ adapter
+    print.js              Print-only PDF deck
+    pptx.js               Lazy PptxGenJS loader and slide builder
+  styles/
+    tokens.css            Design tokens and spacing scale
+    base.css              Reset, typography, focus and colour
+    chrome.css            Header, dock, progress and section curtain
+    slide.css             English slide compositions and 50 visual frames
+    overlays.css          Slide index, archive, reference modal and help
+    responsive.css        Tablet and mobile adjustments
+    i18n.css              RTL, Persian typography, condensed layout and light mode
+    export.css            Export bar and toast
+    print.css             A4 print layout
+```
 
-1. تغییرها را روی شاخهٔ `main` قرار دهید و push کنید.
-2. در GitHub به **Settings → Pages** بروید.
-3. در **Source** گزینهٔ **GitHub Actions** را انتخاب کنید.
-4. گردش‌کار **Deploy presentation to GitHub Pages** را اجرا کنید یا با push به `main` آن را فعال کنید.
+## English and Persian content
 
-فایل گردش‌کار: [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml). این گردش‌کار با Node 22، `npm ci`، `npm run build` و آپلود `dist/` سایت را منتشر می‌کند.
+English remains the full original edition. Its slide data, slide order and 86 references are not rewritten by the bilingual layer. The English content adapter exposes those definitions without duplicating the text.
 
-`vite.config.ts` از `base: "./"` استفاده می‌کند و مسیر عکس‌ها، پوسترها و مستندات با `document.baseURI` حل می‌شود؛ بنابراین سایت هم در ریشه و هم در زیرمسیر مخزن کار می‌کند. نسخهٔ تولیدی در زیرمسیر `/repo/` به‌صورت محلی آزمایش شده است.
+The Persian edition keeps the same argument and evidence but changes the presentation density: the slide shows a title, thesis and up to three points; the full translated body, panels, steps, metrics, notes and quotes remain in the “توضیح بیشتر” dialog. The glossary in `src/content/glossary.js` keeps terminology consistent across all 50 slides.
 
-> انتشار زنده در این محیط انجام نشد؛ فقط ساخت تولیدی و رفتار زیرمسیر به‌صورت محلی بررسی شد. پس از push، وضعیت گردش‌کار را در تب Actions ببینید.
+## GitHub Pages deployment
 
-## مجوز و اعتبارها
+The repository is configured for GitHub Pages with a relative Vite base, so it works at a user site or a project subpath.
 
-کد و محتوای اصلی برای استفادهٔ آموزشی ارائه شده‌اند. عکس‌ها مجوزهای خود را دارند و در [`public/IMAGE_CREDITS.md`](public/IMAGE_CREDITS.md) ثبت شده‌اند. پوسترهای بصری از SVGهای اصلی همین پروژه رندر شده‌اند و اثر شخص ثالث نیستند. منابع دانشگاهی متعلق به نویسندگان و ناشران خود هستند.
+1. Push the `main` branch to GitHub.
+2. Open **Settings → Pages**.
+3. Set **Source** to **GitHub Actions**.
+4. The workflow in [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) installs dependencies with `npm ci`, runs the production build, uploads `dist/` and deploys it.
+
+Assets, Persian visual posters and exported documents use paths relative to the deployed `index.html` (via `document.baseURI` where needed), so the build works under `/responsible-tech-presentation/` without a hard-coded repository name. The production build has been tested locally under a `/repo/` subpath. A live deployment should be confirmed in the repository’s Actions tab after pushing.
+
+## Quality and accessibility
+
+The project is checked with:
+
+- `npm ci`, `npm run build` and `npm run lint`;
+- browser-level checks of all 50 slides in both languages at desktop, projector, laptop, tablet and mobile sizes;
+- axe-core WCAG 2.0/2.1/2.2 A/AA checks on slides, the full-text dialog, overlays and the help panel;
+- keyboard, focus-trap, fullscreen, reduced-motion, language-persistence and RTL tests;
+- PDF and PowerPoint export tests in both languages;
+- Lighthouse desktop audits for the Persian and English entry points.
+
+Metrics and the detailed checklist are kept in [`QA.md`](QA.md). Local Lighthouse reports are ignored by Git and are not part of the repository.

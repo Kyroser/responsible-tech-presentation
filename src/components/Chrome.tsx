@@ -40,7 +40,6 @@ export function Topbar({ slide, index, onHome, onOverview, onHelp }: TopbarProps
       </div>
 
       <div className="topbar__tools">
-        <span className="topbar__mode" aria-hidden="true">{ui.minutesShort} · {ui.liveLabel}</span>
         <div className="lang-switch" role="group" aria-label={ui.language}>
           <button type="button" aria-pressed={lang === "fa"} className={lang === "fa" ? "is-active" : ""} onClick={() => setLanguage("fa")} aria-label={ui.choosePersian}>FA</button>
           <span aria-hidden="true">/</span>
@@ -146,7 +145,7 @@ export function ActCurtain({ act }: { act: ActId }) {
         <h2>{meta.title}</h2>
         <p>{meta.subtitle}</p>
       </div>
-      <span className="act-curtain__atmosphere">{meta.atmosphere}</span>
+      {meta.atmosphere ? <span className="act-curtain__atmosphere">{meta.atmosphere}</span> : null}
     </div>
   );
 }

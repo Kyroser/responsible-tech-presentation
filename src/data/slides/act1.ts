@@ -14,7 +14,7 @@ export const act1: Slide[] = [
       "This is a working guide for people who make digital products: how to recognise ethical questions early, reason about them clearly, and turn principles into engineering decisions that survive contact with reality.",
     ],
     points: [
-      { term: "60 minutes", text: "Seven acts tracing ethics from first principles to professional practice." },
+      { term: "Seven acts", text: "Ethics traced from first principles to professional practice." },
       { term: "Evidence-led", text: "Documented cases, standards and peer-reviewed research — not technology folklore." },
       { term: "Actionable", text: "Frameworks, checklists and questions you can use in the next design review." },
     ],

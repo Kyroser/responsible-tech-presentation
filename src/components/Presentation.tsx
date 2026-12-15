@@ -355,7 +355,7 @@ export function Presentation() {
   const appStyle = {
     "--accent": act.accent,
     "--accent-soft": act.accentSoft,
-    "--scene": act.atmosphere,
+    "--scene": act.atmosphere || "",
   } as CSSProperties;
 
   return (
@@ -395,12 +395,11 @@ export function Presentation() {
         </div>
 
         <div className="stage__corner stage__corner--left" aria-hidden="true">
-          <span>{act.atmosphere}</span>
+          {act.atmosphere ? <span>{act.atmosphere}</span> : null}
           <span>{formatNumber(String(slide.n).padStart(2, "0"), lang)}—{formatNumber(50, lang)}</span>
         </div>
         <div className="stage__corner stage__corner--right" aria-hidden="true">
           <span>{content.ui.useArrows}</span>
-          <span>{content.ui.minutesShort}</span>
         </div>
       </main>
 

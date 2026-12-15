@@ -242,14 +242,6 @@
   gap: 8px;
 }
 
-.topbar__mode {
-  margin-inline-end: 8px;
-  color: var(--bone-faint);
-  font-family: var(--font-mono);
-  font-size: 8px;
-  letter-spacing: 0.14em;
-}
-
 .topbar__index {
   min-width: 84px;
   margin-inline-start: 6px;

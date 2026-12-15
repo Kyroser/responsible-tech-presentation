@@ -468,6 +468,10 @@ html[lang="fa"] .overline {
     font-size: clamp(2.2rem, 3.3vw, 2.9rem);
   }
 
+  .app[data-condensed="true"] .slide--opening .slide__title {
+    font-size: 42px;
+  }
+
   .app[data-condensed="true"] .slide__thesis {
     font-size: 20px;
     line-height: 1.85;
@@ -673,4 +677,15 @@ html[lang="fa"] .overline {
 .reference-row {
   content-visibility: auto;
   contain-intrinsic-size: auto 88px;
+}
+
+.boot-splash {
+  display: grid;
+  place-items: center;
+  min-height: 100dvh;
+  background: #070707;
+  color: var(--bone-dim);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  letter-spacing: 0.08em;
 }

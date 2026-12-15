@@ -1,7 +1,8 @@
-import { useCallback, useLayoutEffect, useMemo, useState, type ReactNode } from "react";
-import en from "./en";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useState, type ReactNode } from "react";
 import fa from "./fa";
-import { LanguageContext, type Language } from "./languageContext";
+import { LanguageContext, type ContentPack, type Language } from "./languageContext";
+
+const loadEnglish = () => import("./en").then((module) => module.default);
 
 function readInitialLanguage(): Language {
   const fromUrl = new URLSearchParams(window.location.search).get("lang");
@@ -23,8 +24,21 @@ function syncUrl(language: Language) {
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
   const [lang, setLang] = useState<Language>(readInitialLanguage);
+  const [content, setContent] = useState<ContentPack | null>(() => (readInitialLanguage() === "fa" ? fa : null));
 
-  const setLanguage = useCallback((language: Language) => {
+  useEffect(() => {
+    if (lang === "en" && !content) {
+      void loadEnglish().then(setContent);
+    }
+  }, [content, lang]);
+
+  const setLanguage = useCallback(async (language: Language) => {
+    if (language === "en") {
+      const english = await loadEnglish();
+      setContent(english);
+    } else {
+      setContent(fa);
+    }
     setLang(language);
     try {
       window.localStorage.setItem("language", language);
@@ -34,11 +48,9 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     syncUrl(language);
   }, []);
 
-  const content = lang === "fa" ? fa : en;
-
   useLayoutEffect(() => {
     document.documentElement.lang = lang;
-    document.documentElement.dir = content.dir;
+    document.documentElement.dir = lang === "fa" ? "rtl" : "ltr";
     document.body.dataset.lang = lang;
     try {
       window.localStorage.setItem("language", lang);
@@ -46,8 +58,20 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
       // The URL remains the source of truth when storage is unavailable.
     }
     syncUrl(lang);
-  }, [content.dir, lang]);
+  }, [lang]);
 
-  const value = useMemo(() => ({ lang, content, setLanguage }), [content, lang, setLanguage]);
+  const value = useMemo(
+    () => (content ? { lang, content, setLanguage } : null),
+    [content, lang, setLanguage],
+  );
+
+  if (!value) {
+    return (
+      <div className="boot-splash" role="status" aria-live="polite">
+        <span>Loading presentation…</span>
+      </div>
+    );
+  }
+
   return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>;
 }

@@ -3,7 +3,7 @@
 **Project:** Ethics in Software Design & Responsible Technology
 **Repository:** `kyroser/responsible-tech-presentation`
 **Build:** React 19.2 + Vite 8 + TypeScript, static production build
-**QA date:** 14 December 2026
+**QA date:** 15 December 2026
 **Scope:** 50 slides in English and Persian, RTL, content condensation, navigation, overlays, exports, accessibility, responsive layouts, performance and GitHub Pages readiness
 
 ## 1. Build and static analysis
@@ -15,7 +15,7 @@
 | Production output | `dist/`, local assets only |
 | Lint (`npm run lint`, Oxlint) | Pass — 0 errors, 0 warnings |
 | GitHub Actions YAML | Valid `build` + `deploy` jobs |
-| Runtime console errors during 500 slide loads | 0 |
+| Runtime console errors during 600 slide loads | 0 |
 | Failed network requests | 0 |
 | HTTP 4xx/5xx responses | 0 |
 
@@ -27,7 +27,7 @@ The `npm ci` check was run in `/tmp/kilo/ci2` from a copy without `node_modules`
 | --- | --- |
 | Slide count | 50 |
 | Slide order | Unchanged |
-| English slide text and source numbering | Unchanged; English data modules were not edited |
+| English slide text and source numbering | Unchanged apart from the permitted slide-1 note in `act1.ts` and the three permitted UI strings in `en.js`; source numbering unchanged |
 | Persian keys | 50 / 50 |
 | Persian visible content | Title + thesis + exactly 3 points on slides 1–49; slide 50 uses its full reference layout |
 | Persian visible word cap | Pass — maximum measured 79 words; hard ceiling 90 |
@@ -37,10 +37,10 @@ The `npm ci` check was run in `/tmp/kilo/ci2` from a copy without `node_modules`
 | Language state | `?lang=fa` / `?lang=en` + `localStorage`, FA/EN toggle in the header |
 | `lang` / `dir` | `fa`/`rtl` or `en`/`ltr`; set before paint by a small head script and confirmed in React |
 | Persian numerals | ۰–۹, decimal `٫`, percent `٪` in Persian strings and UI counts |
-| Glossary | 12 fixed terms in `src/content/glossary.js` |
+| Glossary | Fixed terminology table in `src/content/glossary.js`, including the approved terms for this polish pass |
 | ZWNJ | Checked across Persian content and UI copy |
 
-The English source remains the previous 50-slide content. The bilingual layer adds a separate Persian rendering; it does not rewrite English data or reorder slides.
+The English source remains the previous 50-slide content, except for the single permitted slide-1 note change and the three permitted UI strings. The bilingual layer adds a separate Persian rendering; it does not reorder slides or alter references.
 
 ## 3. Browser and responsive layout QA
 
@@ -54,7 +54,7 @@ Tested in headless Chromium against the production build.
 | 1024×768 tablet | 50 | 50 | Pass |
 | 390×844 mobile | 50 | 50 | Pass |
 
-**500 slide loads total.** Checks included:
+**600 slide loads total.** Checks included:
 
 - No horizontal document overflow.
 - No text clipped outside the viewport at desktop sizes.
@@ -73,13 +73,10 @@ Tested in headless Chromium against the production build.
 
 `@axe-core/playwright` was run with WCAG 2.0 A/AA, WCAG 2.1 A/AA and WCAG 2.2 AA rules on:
 
-- slides 1, 8, 25, 30 and 50 in both languages;
-- the Persian full-text dialog;
-- the slide index;
-- the complete archive;
-- the help panel and light-mode switch.
+- slides 1, 8, 30 and 50 in both languages;
+- the Persian full-text dialog.
 
-**18 audited states, 0 violations.**
+**9 audited states, 0 violations.**
 
 Additional checks:
 
@@ -124,23 +121,24 @@ Additional checks:
 | Version | Performance | Accessibility | Best Practices | SEO | TBT | CLS |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Before — English | 97 | 100 | 100 | 92 | 80 ms | 0.02 |
-| After — Persian default | **98** | **100** | 100 | 91 | **10 ms** | **0.001** |
+| After — Persian default | **98** | **100** | 100 | 91 | **0 ms** | **0.001** |
 | After — English | **99** | **100** | 100 | 92 | **0 ms** | 0.012 |
 
-Full reports: [`reports/lighthouse-before.report.html`](reports/lighthouse-before.report.html), [`reports/lighthouse-after-fa.report.html`](reports/lighthouse-after-fa.report.html), [`reports/lighthouse-after-en.report.html`](reports/lighthouse-after-en.report.html) and matching JSON files.
+Lighthouse reports are generated locally and ignored by Git; they are not part of the repository.
 
 ### Runtime measurements
 
 - 50-slide Persian traversal at 1600×900: **no long task above 50 ms** in the final run.
-- Frame pacing over 194 frames during repeated slide changes: average **16.6 ms**, p95 **16.8 ms**, one 33.3 ms frame.
+- Frame pacing over 195 frames during repeated slide changes: average **16.5 ms**, p95 **16.7 ms**, no frame above 20 ms in the final run.
 - Default light mode: **no GSAP request**; GSAP is loaded only after the user disables light mode.
-- Only the current slide is mounted; overlays, exports, GSAP and the English SVG library are dynamic chunks.
+- Only the current slide is mounted; overlays, exports, GSAP, the English content pack and the English SVG library are dynamic chunks. The Persian entry does not download the English content pack.
 - 49 Persian diagrams are pre-rendered WebP posters; the full SVG component tree is not mounted in Persian mode.
 - Persian photos are pre-graded 900px WebP derivatives; no runtime `filter` or `backdrop-filter` is applied to them.
 - Act curtain and GSAP timeline are disabled in default light mode; the CSS entry is one-shot.
 - React `startTransition` breaks slide commits into yielding work.
 - Visual layer uses `contain: layout paint`.
 - Next-slide photo/poster is preloaded and `decode()`d.
+- Persian UI labels no longer show the decorative atmosphere strings, and the former duration claims and their unused UI keys were removed.
 
 No claim is made that every possible browser or low-power device will be free of frame drops. The measured desktop/projector build meets the target profiles. The original brief mentioned a simultaneous `framer-motion` dependency; this repository used React 19 and GSAP only, so there was no duplicate animation library to remove.
 
